@@ -320,6 +320,65 @@ nav a {
 
 
 
+/* iPad Mini and tablet — resize HeroVisual contents */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hero-visual > div:first-child {
+    padding: 1rem;
+  }
+
+  /* Pink circle */
+  .hero-visual .rounded-full.bg-rose {
+    width: 72%;
+    height: auto;
+    aspect-ratio: 1;
+    left: 8%;
+    top: 22%;
+  }
+
+  /* Outline square */
+  .hero-visual .rotate-12.border-burgundy {
+    width: 66%;
+    height: auto;
+    aspect-ratio: 1;
+    right: 8%;
+    top: 32%;
+  }
+
+  /* Burgundy circle */
+  .hero-visual .rounded-full.bg-burgundy {
+    width: 58%;
+    height: auto;
+    aspect-ratio: 1;
+    left: 21%;
+    top: 40%;
+  }
+
+  /* Initials */
+  .hero-visual .rounded-full.bg-burgundy > span {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  /* Bottom caption */
+  .hero-visual .absolute.bottom-7 {
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .hero-visual .absolute.bottom-7 p:last-child {
+    font-size: 0.875rem;
+  }
+
+  /* Floating label */
+  .hero-visual > span {
+    right: -0.5rem;
+    top: 1.5rem;
+    padding: 0.5rem;
+    font-size: 0.55rem;
+  }
+}
+
+
 /* Text Animation */
 
 .marquee {
@@ -364,4 +423,56 @@ nav a {
   .marquee-track {
     animation: none;
   }
+}
+
+.skills-panel::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -20px;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  background: #873F52;
+
+  clip-path: polygon(
+    0 72%,
+    3% 64%,
+    5% 48%,
+    8% 57%,
+    11% 35%,
+    14% 52%,
+    17% 43%,
+    20% 60%,
+    23% 38%,
+    26% 50%,
+    29% 42%,
+    33% 62%,
+    36% 46%,
+    39% 55%,
+    43% 36%,
+    46% 54%,
+    50% 43%,
+    54% 59%,
+    57% 39%,
+    60% 52%,
+    64% 44%,
+    68% 62%,
+    72% 42%,
+    76% 55%,
+    80% 39%,
+    84% 57%,
+    88% 43%,
+    92% 59%,
+    96% 40%,
+    100% 52%,
+    100% 100%,
+    0 100%
+  );
+
+  filter: drop-shadow(0 -1px 1px rgba(41, 33, 43, 0.06));
+}
+
+.skills-panel {
+  isolation: isolate;
 }
