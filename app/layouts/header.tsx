@@ -1,68 +1,66 @@
-type NavItem = {
-  label: string;
-  href: `#${string}`;
-};
-
-const navItems: NavItem[] = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Work", href: "#work" },
-];
+import { getNavigation, getProfile } from "@/lib/portfolio-data";
 
 export default function Header() {
+  const profile = getProfile();
+  const navigation = getNavigation();
+  const newspaper = profile.newspaper;
+
   return (
-    <header className="container-editorial border-b border-border py-5 sm:py-6">
-      {/* Main row */}
-      <div className="flex items-center justify-between gap-4">
-        {/* Wordmark */}
+    <header className="container-editorial pt-6 pb-2">
+      <div className="grid grid-cols-2 items-center gap-2 py-1 lg:grid-cols-3">
+        <span className="meta col-span-2 row-start-1 text-center lg:col-span-1 lg:col-start-2">
+          {newspaper?.edition ?? "PORTFOLIO EDITION"}
+        </span>
+
+        <span className="meta col-start-1 row-start-2 text-left lg:col-start-1 lg:row-start-1">
+          {newspaper?.volume ?? "VOL. I · NO. 01"}
+        </span>
+
+        <span className="meta col-start-2 row-start-2 text-right lg:col-start-3 lg:row-start-1">
+          {newspaper?.city ?? "JAKARTA · INDONESIA"}
+        </span>
+      </div>
+
+      <div className="rule-double my-3" aria-hidden="true" />
+
+      <div className="py-3 text-center sm:py-4">
         <a
           href="#home"
-          aria-label="Dewi Ayu, back to home"
-          className="underline-reveal shrink-0 font-serif text-xl font-semibold tracking-tight sm:text-2xl"
+          aria-label={`${profile.name}, back to front page`}
+          className="title max-w-full transition-opacity hover:opacity-90"
         >
-          Dewi<span className="text-burgundy">Ayu.</span>
-        </a>
-
-        {/* Desktop navigation */}
-        <nav
-          aria-label="Main navigation"
-          className="hidden items-center gap-5 sm:flex lg:gap-8"
-        >
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="underline-reveal whitespace-nowrap text-sm"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <a
-          href="#contact"
-          className="underline-reveal ml-auto shrink-0 font-medium text-sm sm:ml-0 sm:text-base up"
-        >
-           <span className="connect-highlight">
-                Let's <span className="text-burgundy">Connect</span>
-            </span>
+          {profile.name}
         </a>
       </div>
 
+      <div className="rule-double-inverted my-3" aria-hidden="true" />
+
       <nav
-        aria-label="Mobile navigation"
-        className="mt-5 flex items-center justify-center gap-7 border-t border-border pt-4 sm:hidden"
+        aria-label="Main navigation"
+        className="flex flex-wrap items-center justify-center gap-x-1 gap-y-2 py-2 sm:gap-x-2 md:gap-x-8"
       >
-        {navItems.map((item) => (
+        {navigation.items.map((item) => (
           <a
             key={item.href}
             href={item.href}
-            className="underline-reveal whitespace-nowrap text-sm"
+            className="header-nav"
           >
             {item.label}
           </a>
         ))}
+
+        <a
+          href={navigation.cta.href}
+          className="header-nav connect-highlight"
+        >
+          Let's Connect
+        </a>
       </nav>
+
+      <div
+        className="mb-6 mt-3 h-px w-full bg-foreground/20"
+        aria-hidden="true"
+      />
     </header>
   );
 }
