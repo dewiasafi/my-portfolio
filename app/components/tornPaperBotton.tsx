@@ -5,7 +5,7 @@ type TornPaperBottomProps = {
 };
 
 export default function TornPaperBottom({
-  color = "#873F52",
+  color = "var(--color-burgundy)",
   className = "",
   height = 38,
 }: TornPaperBottomProps) {

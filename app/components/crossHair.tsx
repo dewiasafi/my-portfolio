@@ -6,7 +6,7 @@ type CrosshairProps = {
 
 export default function Crosshair({
   size = 32,
-  color = "#873F52",
+  color = "var(--color-burgundy)",
   className = "",
 }: CrosshairProps) {
   return (

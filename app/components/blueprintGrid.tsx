@@ -8,7 +8,7 @@ type BlueprintGridProps = {
 };
 
 export default function BlueprintGrid({
-  color = "#873F52",
+  color = "var(--color-burgundy)",
   spacing = 20,
   opacity = 0.22,
   className = "",

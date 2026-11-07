@@ -7,7 +7,7 @@ export default function Illustration() {
       className="h-full w-full"
       aria-hidden="true"
     >
-      <g stroke="#756C72" strokeWidth="1.4" strokeLinecap="round">
+      <g stroke="var(--color-muted)" strokeWidth="1.4" strokeLinecap="round">
         <path d="M68 420C100 340 142 270 168 190C180 145 188 100 190 52" />
 
         <path d="M190 150C143 128 91 103 72 65C113 54 166 83 190 150Z" />
@@ -35,7 +35,7 @@ export default function Illustration() {
         <path d="M72 420C44 414 22 413 0 411" />
       </g>
 
-      <g fill="#873F52" opacity=".65">
+      <g fill="var(--color-burgundy)" opacity=".65">
         <circle cx="190" cy="150" r="4" />
         <circle cx="201" cy="20" r="2" />
         <circle cx="72" cy="65" r="2" />

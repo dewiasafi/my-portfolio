@@ -10,8 +10,8 @@ type TechnicalOrbProps = {
 
 export default function TechnicalOrb({
   size = 280,
-  color = "#873F52",
-  accentColor = "#F7D85B",
+  color = "var(--color-burgundy)",
+  accentColor = "var(--color-butter)",
   blur = 12,
   className = "",
 }: TechnicalOrbProps) {

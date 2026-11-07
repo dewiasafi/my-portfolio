@@ -9,7 +9,7 @@ type DotGridProps = {
 export default function DotGrid({
   rows = 6,
   columns = 8,
-  color = "#873F52",
+  color = "var(--color-burgundy)",
   className = "",
   softEdges = true,
 }: DotGridProps) {

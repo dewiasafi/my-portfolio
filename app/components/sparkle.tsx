@@ -7,7 +7,7 @@ type SparkleProps = {
 
 export default function Sparkle({
   size = 32,
-  color = "#873F52",
+  color = "var(--color-burgundy)",
   className = "",
   glow = false,
 }: SparkleProps) {

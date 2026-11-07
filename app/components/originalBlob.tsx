@@ -6,8 +6,8 @@ type OrganicBlobProps = {
 };
 
 export default function OrganicBlob({
-  color = "#E8C5C9",
-  secondaryColor = "#F7D85B",
+  color = "var(--color-rose)",
+  secondaryColor = "var(--color-butter)",
   className = "",
   blur = 10,
 }: OrganicBlobProps) {
@@ -19,7 +19,7 @@ export default function OrganicBlob({
       viewBox="0 0 200 180"
       fill="none"
       aria-hidden="true"
-      className={className}
+      className={`overflow-visible ${className}`}
     >
       <defs>
         <filter

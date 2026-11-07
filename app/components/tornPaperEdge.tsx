@@ -54,7 +54,7 @@ export default function TornPaperEdge() {
           L1187 25 L1200 31
           L1200 70 L0 70 Z
         "
-        fill="#873F52"
+        fill="var(--color-burgundy)"
         filter="url(#paper-tear)"
       />
     </svg>

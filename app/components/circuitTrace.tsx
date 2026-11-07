@@ -8,8 +8,8 @@ type CircuitTraceProps = {
 };
 
 export default function CircuitTrace({
-  color = "#873F52",
-  accentColor = "#F7D85B",
+  color = "var(--color-burgundy)",
+  accentColor = "var(--color-butter)",
   className = "",
   blur = 3,
 }: CircuitTraceProps) {
@@ -55,7 +55,7 @@ export default function CircuitTrace({
         cx="174"
         cy="48"
         r="4"
-        fill="#F8F6F2"
+        fill="var(--color-background)"
         stroke={color}
         strokeWidth="1.5"
       />
