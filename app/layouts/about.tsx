@@ -60,10 +60,14 @@ export default function About() {
       <div className="section-header">
         <div className="flex items-center gap-3">
           <span className="h-2 w-2 bg-burgundy" />
-          <p className="section-tag">A little about me</p>
+          <p className="section-tag">
+            SECTION I · BIOGRAPHY & BACKGROUND
+          </p>
         </div>
 
-        <span className="section-index">01 / About</span>
+        <span className="section-index">
+           ABOUT
+        </span>
       </div>
 
       <div className="grid grid-cols-1 gap-10 sm:gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-10 lg:gap-16 xl:gap-24">

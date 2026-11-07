@@ -55,14 +55,22 @@ export default function Experience() {
         <BlueprintGrid spacing={24} opacity={0.25} className="h-full w-full" />
       </div>
 
-      <div className="relative z-10 mb-9 border-b-2 border-foreground/70 pb-4 sm:mb-10 md:mb-12">
-        <div className="flex items-center justify-between">
-          <span className="section-index">
-            02 / EXPERIENCE
-          </span>
+      <div className="section-header">
+        <div className="flex items-center gap-3">
+          <span className="h-2 w-2 bg-burgundy" />
+
+          <p className="section-tag">
+            SECTION II · CHRONICLE & MILESTONES
+          </p>
         </div>
 
-        <div className="mt-5 grid gap-4 sm:mt-6 sm:gap-5 md:grid-cols-[0.9fr_1.1fr] md:items-end md:gap-7 lg:grid-cols-[0.8fr_1.2fr] lg:gap-6">
+        <span className="section-index">
+           EXPERIENCE
+        </span>
+      </div>
+
+      <div className="relative z-10 mb-12 grid grid-cols-1 gap-6 sm:mb-14 md:grid-cols-[0.9fr_1.1fr] md:items-end md:gap-10 lg:mb-16 lg:gap-16 xl:gap-24">
+        <div>
           <h2 id="experience-title" className="heading-2">
             A journey of
             <br />
@@ -70,7 +78,9 @@ export default function Experience() {
               learning and building.
             </span>
           </h2>
+        </div>
 
+        <div className="relative md:border-l md:border-foreground/15 md:pl-7 lg:pl-10 xl:pl-12">
           <p className="body max-w-xl">
             From my first steps in frontend development to building, maintaining, and optimizing enterprise web applications.
           </p>

@@ -20,9 +20,10 @@ export default function Home() {
         <TechnicalOrb size={340} blur={20} />
       </div>
 
-      <div className="relative z-10 mb-4 sm:mb-5">
-        <p className="meta tracking-[0.22em] text-burgundy">
-          FRONT PAGE — DEVELOPER PROFILE
+      <div className="relative z-10 mb-4 flex items-center gap-3 sm:mb-5">
+        <span className="h-2 w-2 bg-burgundy" />
+        <p className="section-tag">
+          FRONT PAGE · DEVELOPER PROFILE
         </p>
       </div>
 

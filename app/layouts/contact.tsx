@@ -7,6 +7,7 @@ import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 import { HiOutlineDocumentText } from "react-icons/hi2";
 import Crosshair from "../components/crossHair";
 import TechnicalOrb from "../components/technicalOrb";
+import TornPaperEdge from "../components/tornPaperEdge";
 import { getContact } from "@/lib/portfolio-data";
 
 interface ContactFormData {
@@ -47,11 +48,20 @@ export default function Contact() {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const recipient = "da.sfitr1@gmail.com";
+    const subject = encodeURIComponent(formData.subject || "Portfolio Inquiry");
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    );
+
+    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+
     setSubmitted(true);
+    setFormData(initialFormData);
 
     setTimeout(() => {
       setSubmitted(false);
-      setFormData(initialFormData);
     }, 4000);
   };
 
@@ -85,150 +95,105 @@ export default function Contact() {
           <span className="h-2 w-2 bg-burgundy" />
 
           <p className="section-tag">
-            CORRESPONDENCE & INQUIRIES
+            SECTION V · DISPATCH & CORRESPONDENCE
           </p>
         </div>
 
         <span className="section-index">
-          05 / Let&apos;s Connect
+          LET&apos;S CONNECT
         </span>
       </div>
 
-      <div className="relative p-6 shadow-xs sm:p-10 md:p-12 lg:p-16">
-        <div className="pointer-events-none absolute right-4 top-4 opacity-40">
-          <Crosshair size={24} color="var(--color-foreground)" />
-        </div>
+      <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="flex flex-col justify-between space-y-10 lg:col-span-5 lg:border-r lg:border-foreground/15 lg:pr-10 xl:pr-14">
+          <div>
+            <span className="badge-butter mb-6 inline-flex items-center gap-2 border border-foreground/20 shadow-xs">
+              <BsStars className="h-3.5 w-3.5" />
+              Let&apos;s Connect
+            </span>
 
-        <div className="pointer-events-none absolute left-4 top-4 opacity-25">
-          <Crosshair size={16} color="var(--color-foreground)" />
-        </div>
-
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="flex flex-col justify-between space-y-10 lg:col-span-5">
-            <div>
-              <span className="badge-butter mb-6 inline-flex items-center gap-2 border border-foreground/20 shadow-xs">
-                <BsStars className="h-3.5 w-3.5" />
-                Let&apos;s Connect
+            <h2
+              id="contact-title"
+              className="heading-2 max-w-lg"
+            >
+              Have a project in mind?
+              <span className="mt-1 block heading-accent">
+                Let&apos;s build together.
               </span>
+            </h2>
 
-              <h2
-                id="contact-title"
-                className="heading-2 max-w-lg"
-              >
-                Have a project in mind?
-                <span className="mt-1 block heading-accent">
-                  Let&apos;s build together.
-                </span>
-              </h2>
-
-              <p className="body mt-6 max-w-lg text-foreground/85">
-                I am always open to discussing new web application projects, frontend architecture, UI/UX collaborations, or technical consultations.
-              </p>
-            </div>
-
-            <div className="space-y-4 border-t border-foreground/30 pt-6">
-              <p className="meta text-burgundy">
-                Find me on · DIRECTORY
-              </p>
-
-              <div className="flex flex-wrap gap-3">
-                {socialLinks.map(({ id, label, href }) => {
-                  const Icon = iconMap[id] || HiOutlineDocumentText;
-
-                  return (
-                    <a
-                      key={id}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 border border-foreground/30 bg-background px-4 py-2.5 text-xs font-semibold text-foreground transition-all duration-300 hover:border-foreground hover:bg-butter"
-                    >
-                      <Icon className="h-4 w-4 text-burgundy" />
-                      <span>{label}</span>
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
+            <p className="body mt-6 max-w-lg text-foreground/85">
+              I am always open to discussing new web application projects, frontend architecture, UI/UX collaborations, or technical consultations.
+            </p>
           </div>
 
-          <div className="relative overflow-hidden border border-foreground/30 bg-burgundy p-6 text-background shadow-xl sm:p-8 md:p-10 lg:col-span-7 lg:p-12">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 opacity-35"
-            >
-              <TechnicalOrb size={260} blur={16} />
+          <div className="space-y-4 border-t border-foreground/30 pt-6">
+            <p className="meta text-burgundy">
+              Find me on · DIRECTORY
+            </p>
+
+            <div className="flex flex-wrap gap-3">
+              {socialLinks.map(({ id, label, href }) => {
+                const Icon = iconMap[id] || HiOutlineDocumentText;
+
+                return (
+                  <a
+                    key={id}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 border border-foreground/30 bg-background px-4 py-2.5 text-xs font-semibold text-foreground transition-all duration-300 hover:border-foreground hover:bg-butter"
+                  >
+                    <Icon className="h-4 w-4 text-burgundy" />
+                    <span>{label}</span>
+                  </a>
+                );
+              })}
             </div>
+          </div>
+        </div>
 
-            <div className="relative z-10">
-              <h3 className="heading-3 text-background">
-                Send a Message
-              </h3>
+        <div className="relative mt-4 rounded-b-[2.5rem] bg-burgundy p-6 pt-10 text-background shadow-xl sm:p-8 sm:pt-12 md:p-10 md:pt-14 lg:col-span-7 lg:mt-0 lg:p-12 lg:pt-14">
+          <TornPaperEdge />
 
-              <p className="mt-2 max-w-lg text-sm leading-relaxed text-background/80">
-                Fill out the dispatch form below and your message will arrive directly in my inbox.
-              </p>
+          <div className="pointer-events-none absolute right-4 top-4 opacity-40">
+            <Crosshair size={24} color="var(--color-rose)" />
+          </div>
 
-              <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="name"
-                      className="label-form"
-                    >
-                      Your Name
-                    </label>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-16 opacity-35"
+          >
+            <TechnicalOrb size={260} blur={16} />
+          </div>
 
-                    <input
-                      id="name"
-                      type="text"
-                      name="name"
-                      required
-                      autoComplete="name"
-                      placeholder="John Doe"
-                      value={formData.name}
-                      onChange={handleChange}
-                      className="input-editorial"
-                    />
-                  </div>
+          <div className="relative z-10">
+            <h3 className="heading-3 text-background!">
+              Send a Message
+            </h3>
 
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="email"
-                      className="label-form"
-                    >
-                      Email Address
-                    </label>
+            <p className="mt-2 max-w-lg text-sm leading-relaxed text-background/80">
+              Fill out the dispatch form below and your message will arrive directly in my inbox.
+            </p>
 
-                    <input
-                      id="email"
-                      type="email"
-                      name="email"
-                      required
-                      autoComplete="email"
-                      placeholder="john@example.com"
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="input-editorial"
-                    />
-                  </div>
-                </div>
-
+            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
                   <label
-                    htmlFor="subject"
+                    htmlFor="name"
                     className="label-form"
                   >
-                    Subject
+                    Your Name
                   </label>
 
                   <input
-                    id="subject"
+                    id="name"
                     type="text"
-                    name="subject"
+                    name="name"
                     required
-                    placeholder="Web Application / Frontend Architecture / Inquiry"
-                    value={formData.subject}
+                    autoComplete="name"
+                    placeholder="John Doe"
+                    value={formData.name}
                     onChange={handleChange}
                     className="input-editorial"
                   />
@@ -236,34 +201,75 @@ export default function Contact() {
 
                 <div className="space-y-2">
                   <label
-                    htmlFor="message"
+                    htmlFor="email"
                     className="label-form"
                   >
-                    Message
+                    Email Address
                   </label>
 
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={4}
+                  <input
+                    id="email"
+                    type="email"
+                    name="email"
                     required
-                    placeholder="Write your project ideas, questions, or message here..."
-                    value={formData.message}
+                    autoComplete="email"
+                    placeholder="john@example.com"
+                    value={formData.email}
                     onChange={handleChange}
-                    className="input-editorial resize-none"
+                    className="input-editorial"
                   />
                 </div>
+              </div>
 
-                <button
-                  type="submit"
-                  className="btn-primary group w-full sm:w-auto"
+              <div className="space-y-2">
+                <label
+                  htmlFor="subject"
+                  className="label-form"
                 >
-                  <span>Send Dispatch</span>
+                  Subject
+                </label>
 
-                  <BiSend className="ml-2.5 h-4 w-4 transition-transform group-hover:translate-x-1 text-foreground! group-hover:text-butter!" />
-                </button>
-              </form>
-            </div>
+                <input
+                  id="subject"
+                  type="text"
+                  name="subject"
+                  required
+                  placeholder="Web Application / Frontend Architecture / Inquiry"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  className="input-editorial"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="message"
+                  className="label-form"
+                >
+                  Message
+                </label>
+
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={4}
+                  required
+                  placeholder="Write your project ideas, questions, or message here..."
+                  value={formData.message}
+                  onChange={handleChange}
+                  className="input-editorial resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="btn-primary group w-full sm:w-auto"
+              >
+                <span>Send Dispatch</span>
+
+                <BiSend className="ml-2.5 h-4 w-4 transition-transform group-hover:translate-x-1 text-foreground! group-hover:text-butter!" />
+              </button>
+            </form>
           </div>
         </div>
       </div>

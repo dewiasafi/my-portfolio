@@ -18,12 +18,12 @@ export default function Skills() {
           <span className="h-2 w-2 bg-burgundy" />
 
           <p className="section-tag">
-            Skills & Capabilities
+            SECTION IV · APPARATUS & CAPABILITIES
           </p>
         </div>
 
         <span className="section-index">
-          04 / SKILLS
+           SKILLS
         </span>
       </div>
 

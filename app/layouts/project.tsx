@@ -15,11 +15,13 @@ export default function Project() {
       <div className="section-header">
         <div className="flex items-center gap-3">
           <span className="h-2 w-2 bg-burgundy" />
-          <p className="section-tag">Portfolio Showcase</p>
+          <p className="section-tag">
+            SECTION III · SELECTED REPERTORY
+          </p>
         </div>
 
         <span className="section-index">
-          03 / SELECTED WORK
+           WORK
         </span>
       </div>
 
@@ -30,7 +32,7 @@ export default function Project() {
           </h2>
         </div>
 
-        <div className="relative md:pl-7 lg:pl-10 xl:pl-12">
+        <div className="relative md:border-l md:border-foreground/15 md:pl-7 lg:pl-10 xl:pl-12">
           <p className="body max-w-xl">
             A glimpse into my work, from enterprise applications to personal experiments and academic projects.
           </p>

@@ -1,9 +1,10 @@
+"use client";
+
 import { getProfile } from "@/lib/portfolio-data";
 
 export default function Footer() {
   const profile = getProfile();
-  const displayYear = 2026;
-
+const displayYear = new Date().getFullYear();
   return (
     <footer className="relative border-t-2 border-foreground/80 py-10 text-foreground sm:py-14">
       <div className="container-editorial">
