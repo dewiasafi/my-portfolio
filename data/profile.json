@@ -1,36 +1,12 @@
 {
   "name": "Dewi Ayu Safitri",
-  "resumeUrl": "/resume.pdf",
-  "highlight": "Building things for the web that feel quiet, intentional, and high-performing",
-  "description": "Frontend Developer with 2+ years of experience developing, maintaining, and improving web applications with a focus on usability and performance.",
-  "wordmarkFirst": "Dewi",
-  "wordmarkLast": "Ayu.",
-  "heroInitial": "D.",
   "role": "Frontend Developer",
   "location": "Jakarta - Indonesia",
   "shortLocation": "Jakarta, ID",
-  "about": {
-    "sectionNumber": "01 / About",
-    "sectionBadge": "A little about me",
-    "title": "Thoughtful by nature,",
-    "titleHighlight": "technical by craft.",
-    "paragraphs": [
-      "I’m a Frontend Developer with 2+ years of experience building and maintaining web applications. I enjoy turning complex requirements into interfaces that feel clear, intuitive, and reliable.",
-      "My work involves developing React-based applications, integrating APIs, troubleshooting production issues, and improving application performance. I value thoughtful implementation, maintainable code, and continuous learning."
-    ],
-    "highlights": [
-      {
-        "label": "Focus",
-        "value": "User experience"
-      },
-      {
-        "label": "Approach",
-        "value": "Thoughtful code"
-      },
-      {
-        "label": "Interest",
-        "value": "Web performance"
-      }
-    ]
-  }
+  "resumeUrl": "/resume.pdf",
+  "description": "Frontend Developer with 2+ years of experience developing, maintaining, and improving web applications with a focus on usability and performance.",
+  "aboutParagraphs": [
+    "I’m a Frontend Developer with 2+ years of experience building and maintaining web applications. I enjoy turning complex requirements into interfaces that feel clear, intuitive, and reliable.",
+    "My work involves developing React-based applications, integrating APIs, troubleshooting production issues, and improving application performance. I value thoughtful implementation, maintainable code, and continuous learning."
+  ]
 }

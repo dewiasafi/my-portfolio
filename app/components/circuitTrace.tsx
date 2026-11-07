@@ -28,7 +28,6 @@ export default function CircuitTrace({
         </filter>
       </defs>
 
-      {/* Blurred line underneath */}
       <path
         d="M10 82H65V55H112V24H174V48H225"
         stroke={color}
@@ -39,7 +38,6 @@ export default function CircuitTrace({
         filter={`url(#${id}-trace-glow)`}
       />
 
-      {/* Main circuit path */}
       <path
         d="M10 82H65V55H112V24H174V48H225"
         stroke={color}
@@ -48,7 +46,6 @@ export default function CircuitTrace({
         strokeLinejoin="round"
       />
 
-      {/* Connection nodes */}
       <circle cx="65" cy="55" r="4" fill={accentColor} />
       <circle cx="112" cy="24" r="4" fill={accentColor} />
       <circle
@@ -60,7 +57,6 @@ export default function CircuitTrace({
         strokeWidth="1.5"
       />
 
-      {/* Terminal marks */}
       <path
         d="M10 76V88 M225 42V54"
         stroke={color}

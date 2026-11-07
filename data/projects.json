@@ -1,7 +1,4 @@
 {
-  "sectionNumber": "03 / SELECTED WORK",
-  "title": "A selection of things I've built.",
-  "description": "A glimpse into my work, from enterprise applications to personal experiments and academic projects.",
   "projects": [
     {
       "id": "enterprise-microfrontend",

@@ -33,7 +33,6 @@ export default function OrganicBlob({
         </filter>
       </defs>
 
-      {/* Soft color halo */}
       <path
         d={blobPath}
         fill={color}
@@ -41,7 +40,6 @@ export default function OrganicBlob({
         filter="url(#organic-blob-blur)"
       />
 
-      {/* Crisp central shape */}
       <path d={blobPath} fill={color} />
 
       <path

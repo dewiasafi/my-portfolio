@@ -1,139 +1,108 @@
-
-const projects = [
-  {
-    number: "01",
-    category: "Professional Project",
-    status: "Professional",
-    title: "Enterprise Microfrontend Application",
-    description:
-      "Enterprise-scale application with complex business workflows, REST API integrations, and modular frontend architecture.",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=85",
-    imageAlt: "Analytics dashboard interface",
-    technologies: [
-      "React.js",
-      "TypeScript",
-      "Redux",
-      "Microfrontend",
-      "REST API",
-    ],
-  },
-  {
-    number: "02",
-    category: "Personal Project",
-    status: "In Progress",
-    title: "Momentum",
-    description:
-      "A personal web application currently under development, exploring product design, frontend architecture, and user experience.",
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=85",
-    imageAlt: "Productivity dashboard interface",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-    ],
-  },
-  {
-    number: "03",
-    category: "Academic Project",
-    status: "Academic",
-    title: "Instrumentation & Data Visualization",
-    description:
-      "An academic project inspired by instrumentation engineering, with a focus on measurement systems and data representation.",
-    image:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=85",
-    imageAlt: "Electronic instrumentation circuit board",
-    technologies: [
-      "Instrumentation",
-      "Data Analysis",
-      "Measurement Systems",
-    ],
-  },
-];
+import Link from "next/link";
+import Image from "next/image";
+import Crosshair from "../components/crossHair";
+import { getProjects } from "@/lib/portfolio-data";
 
 export default function Project() {
+  const projects = getProjects();
+
   return (
     <section
       id="work"
       aria-labelledby="work-title"
-      className="container-editorial py-20 sm:py-28"
+      className="container-editorial section-padding relative overflow-hidden"
     >
-      {/* Section Header */}
-      <div className="border-t border-border pt-6">
-        <p className="text-xs tracking-[0.2em] text-burgundy">
+      <div className="section-header">
+        <div className="flex items-center gap-3">
+          <span className="h-2 w-2 bg-burgundy" />
+          <p className="section-tag">Portfolio Showcase</p>
+        </div>
+
+        <span className="section-index">
           03 / SELECTED WORK
-        </p>
+        </span>
+      </div>
 
-        <div className="mt-6 grid gap-5 md:grid-cols-2 md:items-end">
-          <h2
-            id="work-title"
-            className="max-w-xl text-4xl sm:text-5xl"
-          >
-            A selection of things I`ve built.
+      <div className="relative z-10 mb-12 grid grid-cols-1 gap-6 sm:mb-14 md:grid-cols-[0.9fr_1.1fr] md:items-end md:gap-10 lg:mb-16 lg:gap-16 xl:gap-24">
+        <div>
+          <h2 id="work-title" className="heading-2 max-w-xl">
+            A selection of things I&apos;ve built.
           </h2>
+        </div>
 
-          <p className="max-w-md text-sm leading-7 text-muted md:justify-self-end">
-            A glimpse into my work, from enterprise applications
-            to personal experiments and academic projects.
+        <div className="relative md:pl-7 lg:pl-10 xl:pl-12">
+          <p className="body max-w-xl">
+            A glimpse into my work, from enterprise applications to personal experiments and academic projects.
           </p>
         </div>
       </div>
 
-      {/* Project Grid */}
-      <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2">
+      <div className="relative z-10 grid grid-cols-1 gap-x-10 gap-y-12 sm:gap-y-16 md:grid-cols-2 lg:gap-x-12 lg:gap-y-20">
         {projects.map((project) => (
-          <article
-            key={project.number}
-            className="group min-w-0"
-          >
-            {/* Project Image */}
-            <div className="relative aspect-[4/3] overflow-hidden border border-border bg-surface">
-              <img
+          <article key={project.id} className="group min-w-0">
+            <div className="relative aspect-4/3 overflow-hidden border border-foreground/30 bg-surface">
+              <Image
                 src={project.image}
                 alt={project.imageAlt}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                loading="lazy"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                unoptimized
               />
 
-              <span className="absolute bottom-5 left-5 bg-background/90 px-3 py-2 text-xs tracking-widest text-foreground">
-                {project.number} / PROJECT
+              <div className="pointer-events-none absolute right-3 top-3 opacity-70">
+                <Crosshair
+                  size={20}
+                  color="var(--color-foreground)"
+                />
+              </div>
+
+              <div className="pointer-events-none absolute left-3 top-3 opacity-40">
+                <Crosshair
+                  size={14}
+                  color="var(--color-foreground)"
+                />
+              </div>
+
+              <span className="badge-tag absolute bottom-4 left-4 border-foreground/30 bg-background/95 font-bold tracking-[0.16em]">
+                NO. {project.number}
               </span>
             </div>
 
-            {/* Project Information */}
-            <div className="mt-6">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-xs tracking-[0.15em] text-burgundy">
+            <div className="mt-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/20 pb-3">
+                <p className="meta text-burgundy">
                   {project.category}
                 </p>
 
-                <span className="text-xs text-muted">
+                <span className="badge-editorial border-foreground/25 text-muted">
                   {project.status}
                 </span>
               </div>
 
-              <h3 className="mt-3 text-2xl sm:text-3xl">
-                {project.title}
+              <h3 className="heading-3 mt-4">
+                <Link
+                  href={`/project/${project.slug}`}
+                  className="transition-colors duration-300 hover:text-burgundy"
+                >
+                  {project.title}
+                </Link>
               </h3>
 
-              <p className="mt-4 max-w-lg text-sm leading-7 text-muted">
+              <p className="body mt-3 max-w-xl">
                 {project.description}
               </p>
 
-              {/* Technologies */}
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="border border-border px-3 py-1.5 text-xs text-muted"
+                    className="badge-tag border-foreground/25 hover:border-burgundy/50 hover:text-burgundy"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
-
-              <div className="mt-6 border-b border-border" />
             </div>
           </article>
         ))}

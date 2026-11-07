@@ -1,4 +1,3 @@
-import Crosshair from "../components/crossHair";
 import HeroVisual from "../components/heroVisual";
 import Marquee from "../components/marquee";
 import TechnicalOrb from "../components/technicalOrb";
@@ -22,26 +21,26 @@ export default function Home() {
       </div>
 
       <div className="relative z-10 mb-4 sm:mb-5">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-burgundy">
+        <p className="meta tracking-[0.22em] text-burgundy">
           FRONT PAGE — DEVELOPER PROFILE
         </p>
       </div>
 
-      <div className="hero-layout relative z-10">
-        <div className="relative z-10 min-w-0 pr-0 lg:pr-8">
-          <h1 id="hero-title" className="heading font-bold text-foreground mb-4 sm:mb-6">
+      <div className="relative z-10 grid grid-cols-1 items-center pb-24 md:min-h-[30rem] md:pb-8 lg:grid-cols-[1.3fr_0.7fr] lg:gap-8 lg:pb-0">
+        <div className="relative z-10 min-w-0 pr-0 lg:col-start-1 lg:row-start-1 lg:pr-8">
+          <h1 id="hero-title" className="heading mb-4 font-bold text-foreground sm:mb-6">
             Frontend developer
             <br />
-            <span className="font-normal italic text-burgundy">
+            <span className="heading-accent">
               and craft maker
             </span>
           </h1>
 
-          <p className="connect-highlight my-2 max-w-2xl font-serif leading-relaxed text-foreground/85 subtitle">
-            {profile.highlight}
+          <p className="subtitle connect-highlight my-2 max-w-2xl leading-relaxed text-foreground/85">
+            Building things for the web that feel quiet, intentional, and high-performing
           </p>
 
-          <p className="mt-10 max-w-xl leading-8 text-muted sm:text-base sm:leading-8">
+          <p className="body mt-10 max-w-xl leading-8 sm:leading-8">
             <span className="font-semibold uppercase tracking-wider text-foreground">
               {profile.shortLocation} —{" "}
             </span>
@@ -64,12 +63,12 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hero-visual-background">
-          <HeroVisual initial={profile.heroInitial} />
+        <div className="pointer-events-none absolute right-0 top-24 flex h-[22rem] w-4/5 items-start justify-end opacity-15 md:w-[19rem] lg:pointer-events-auto lg:relative lg:inset-auto lg:col-start-2 lg:row-start-1 lg:h-auto lg:w-auto lg:items-center lg:opacity-100">
+          <HeroVisual initial="D." />
         </div>
       </div>
 
-      <div className="hero-bottom">
+      <div className="relative z-10 mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-foreground/20 pt-5">
         <Marquee items={navigation.marquee} duration={90} />
       </div>
     </section>

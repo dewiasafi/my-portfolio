@@ -22,13 +22,6 @@ export function getProfile(): Profile {
 }
 
 /**
- * Returns full section data for projects including title, description, and project list.
- */
-export function getProjectsSection(): ProjectsData {
-  return projectsJson as ProjectsData;
-}
-
-/**
  * Returns all portfolio projects.
  */
 export function getProjects(): Project[] {
@@ -75,7 +68,7 @@ export function getNavigation(): NavigationData {
 }
 
 /**
- * Returns contact details, form labels, social links, and toast configurations.
+ * Returns contact social links.
  */
 export function getContact(): ContactData {
   return contactJson as ContactData;

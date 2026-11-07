@@ -1,11 +1,4 @@
 {
-  "sectionNumber": "04 / SKILLS",
-  "title": "My tools",
-  "titleSub": "of the",
-  "titleHighlight": "trade & craft.",
-  "description": "Technologies and practices I use to build, maintain, and improve web applications.",
-  "footerMotto": "Built with intention.",
-  "footerSubtext": "ALWAYS LEARNING. ALWAYS IMPROVING.",
   "techStack": [
     "React.js",
     "TypeScript",

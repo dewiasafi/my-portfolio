@@ -9,15 +9,17 @@ import Skills from "./layouts/skill";
 
 export default function Page() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="container-editorial min-h-screen bg-background text-foreground">
       <Header />
-      <Home />
-      <About />
-      <Experience />
-      <Project />
-      <Skills />
-      <Contact />
-      <Footer />
+      <div className="site-content">
+        <Home />
+        <About />
+        <Experience />
+        <Project />
+        <Skills />
+        <Contact />
+        <Footer />
+      </div>
     </main>
   );
 }

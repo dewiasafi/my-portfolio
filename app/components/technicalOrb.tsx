@@ -51,7 +51,6 @@ export default function TechnicalOrb({
         </pattern>
       </defs>
 
-      {/* Soft atmospheric glow */}
       <circle
         cx="120"
         cy="120"
@@ -60,7 +59,6 @@ export default function TechnicalOrb({
         filter={`url(#${id}-blur)`}
       />
 
-      {/* Main technical structure */}
       <circle
         cx="120"
         cy="120"
@@ -98,7 +96,6 @@ export default function TechnicalOrb({
         strokeWidth="1"
       />
 
-      {/* Center point */}
       <circle cx="120" cy="120" r="5" fill={accentColor} />
       <circle
         cx="120"
@@ -109,7 +106,6 @@ export default function TechnicalOrb({
         opacity=".65"
       />
 
-      {/* Coordinate lines */}
       <path
         d="M120 13V57 M120 183V227 M13 120H57 M183 120H227"
         stroke={color}
@@ -117,13 +113,11 @@ export default function TechnicalOrb({
         opacity=".5"
       />
 
-      {/* Data nodes */}
       <circle cx="120" cy="37" r="3.5" fill={accentColor} />
       <circle cx="187" cy="120" r="3" fill={color} />
       <circle cx="67" cy="67" r="3" fill={color} />
       <circle cx="173" cy="179" r="3" fill={accentColor} />
 
-      {/* Connection lines */}
       <path
         d="M67 67L91 91 M173 179L153 153"
         stroke={color}
@@ -131,7 +125,6 @@ export default function TechnicalOrb({
         strokeDasharray="2 3"
       />
 
-      {/* Small measurement marks */}
       <path
         d="M115 30H125 M115 210H125 M30 115V125 M210 115V125"
         stroke={color}

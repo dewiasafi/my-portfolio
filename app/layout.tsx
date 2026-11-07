@@ -6,7 +6,7 @@ export function generateMetadata(): Metadata {
   const profile = getProfile();
   return {
     title: `${profile.name} — ${profile.role}`,
-    description: profile.heroDescription,
+    description: profile.description,
     keywords: [
       "Frontend Developer",
       "React",
@@ -19,7 +19,7 @@ export function generateMetadata(): Metadata {
     authors: [{ name: profile.name }],
     openGraph: {
       title: `${profile.name} — ${profile.role}`,
-      description: profile.heroDescription,
+      description: profile.description,
       type: "website",
       locale: "en_US",
     },

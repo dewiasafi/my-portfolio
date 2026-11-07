@@ -1,11 +1,35 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { getNavigation, getProfile } from "@/lib/portfolio-data";
 
 export default function Header() {
   const profile = getProfile();
   const navigation = getNavigation();
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    const updateOffset = () => {
+      const height = header.getBoundingClientRect().height;
+      document.documentElement.style.setProperty(
+        "--header-offset",
+        `${height}px`
+      );
+    };
+
+    updateOffset();
+
+    const observer = new ResizeObserver(updateOffset);
+    observer.observe(header);
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <header className="container-editorial pt-6 pb-2">
+    <header ref={headerRef} className="container-editorial site-header pt-4">
       <div className="grid grid-cols-2 items-center gap-2 py-1 lg:grid-cols-3">
         <span className="meta col-span-2 row-start-1 text-center lg:col-span-1 lg:col-start-2">
           PORTFOLIO EDITION

@@ -1,146 +1,93 @@
+import CircuitTrace from "../components/circuitTrace";
 import Illustration from "../components/illustration";
 import Sparkle from "../components/sparkle";
 import TornPaperEdge from "../components/tornPaperEdge";
-
-const technologies = [
-  "React.js",
-  "TypeScript",
-  "Next.js",
-  "JavaScript",
-  "Go (Golang)",
-  "Redux",
-  "TanStack",
-  "Ant Design",
-];
-
-const capabilityGroups = [
-  {
-    number: "01",
-    icon: "▱",
-    title: "Frontend Development",
-    skills: [
-      "Responsive Web Development",
-      "Reusable UI Components",
-      "State Management",
-    ],
-  },
-  {
-    number: "02",
-    icon: "◎",
-    title: "Backend & Integration",
-    skills: [
-      "REST API Development",
-      "API Integration",
-      "Go Backend Development",
-    ],
-  },
-  {
-    number: "03",
-    icon: "◇",
-    title: "Architecture & Performance",
-    skills: [
-      "Microfrontend Architecture",
-      "Code Splitting",
-      "Performance Optimization",
-    ],
-  },
-  {
-    number: "04",
-    icon: "⌘",
-    title: "Development Tools",
-    skills: ["Dynatrace", "SonarQube", "Git"],
-  },
-];
-
+import { getSkills } from "@/lib/portfolio-data";
 
 export default function Skills() {
+  const { techStack, capabilityGroups } = getSkills();
+
   return (
     <section
       id="skills"
       aria-labelledby="skills-title"
-      className="container-editorial overflow-hidden py-20 sm:py-24 lg:py-28"
+      className="container-editorial section-padding relative overflow-hidden"
     >
-      {/* Section label */}
-      <div className="mb-12 flex items-center gap-6">
-        <p className="shrink-0 text-xs font-medium tracking-[0.2em] text-burgundy">
+      <div className="section-header">
+        <div className="flex items-center gap-3">
+          <span className="h-2 w-2 bg-burgundy" />
+
+          <p className="section-tag">
+            Skills & Capabilities
+          </p>
+        </div>
+
+        <span className="section-index">
           04 / SKILLS
-        </p>
-        <div className="h-px flex-1 bg-border" />
+        </span>
       </div>
 
-      {/* Main composition */}
-      <div className="grid items-center gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
-
-        {/* LEFT COLUMN */}
+      <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
         <div className="relative min-w-0">
           <div
             aria-hidden="true"
-            className="absolute -left-32 top-28 h-80 w-80 rounded-full bg-rose/55"
+            className="pointer-events-none absolute -left-6 top-20 h-72 w-72 rounded-full bg-rose/45 blur-2xl"
           />
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -left-16 top-32 z-0 w-44 opacity-65 sm:-left-20 sm:w-56 lg:-left-28 lg:top-36 lg:w-64"
+            className="pointer-events-none absolute -left-16 top-32 z-0 w-44 opacity-60 sm:-left-20 sm:w-56 lg:-left-28 lg:top-36 lg:w-64"
           >
             <Illustration />
           </div>
 
           <Sparkle
             aria-hidden="true"
-            size={48}
+            size={44}
             glow
             className="absolute -right-2 top-0 z-10 font-serif text-5xl text-burgundy sm:right-4"
           />
 
           <div className="relative z-10">
-            <h2
-              id="skills-title"
-              className="max-w-lg font-serif text-5xl leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-[5.2rem]"
-            >
+            <h2 id="skills-title" className="heading-2 max-w-lg">
               My tools
               <br />
               of the
               <br />
-              <span className="italic text-burgundy">
+              <span className="heading-accent">
                 trade & craft.
               </span>
             </h2>
 
-            <div className="mt-8 h-px w-20 bg-butter" />
-
-            <p className="mx-auto mt-6 max-w-sm text-sm leading-7 text-muted sm:text-base">
-              Technologies and practices I use to build,
-              maintain, and improve web applications.
+            <p className="body mt-6 max-w-sm">
+              Technologies and practices I use to build, maintain, and improve web applications.
             </p>
           </div>
         </div>
 
-        {/* RIGHT COLUMN */}
         <div className="flex min-w-0 flex-col gap-6">
-
-          {/* TECHNOLOGY STACK */}
-          <div className="relative rounded-4xl border border-[#DCD5CE]/80 bg-[#F0EBE5]/85 p-6 sm:p-8">
-            <div className="mb-7 flex items-center gap-4">
-              <h3 className="shrink-0 text-xs font-semibold tracking-[0.16em] text-burgundy sm:text-sm">
-                TECHNOLOGY STACK
+          <div className="card-editorial relative border border-foreground/50 p-6 shadow-xs sm:p-8">
+            <div className="mb-6 flex items-center justify-between border-b border-foreground/20 pb-3">
+              <h3 className="meta text-burgundy">
+                Technologies
               </h3>
 
-              <div className="h-px flex-1 bg-[#DCD5CE]" />
-
+              <span className="meta text-muted">
+                VER. 2026
+              </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-4 sm:gap-x-4">
-              {technologies.map((technology) => (
+            <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-4 sm:gap-x-4">
+              {techStack.map((technology) => (
                 <div
                   key={technology}
                   className="flex min-w-0 items-center gap-2"
                 >
-                  <Sparkle 
-                    size={12}
-                    className="shrink-0 text-lg text-burgundy"
-                  />
+                  <span className="shrink-0 font-serif text-xs text-burgundy">
+                    ✦
+                  </span>
 
-                  <span className="text-xs leading-5 text-foreground sm:text-sm">
+                  <span className="text-xs font-semibold leading-5 text-foreground sm:text-sm">
                     {technology}
                   </span>
                 </div>
@@ -148,32 +95,27 @@ export default function Skills() {
             </div>
           </div>
 
-          {/* ENGINEERING CAPABILITIES */}
-          <div className="relative mt-5 rounded-b-[2.5rem] bg-burgundy p-6 pt-9 text-background sm:p-8 sm:pt-11">
-            
-           
+          <div className="relative mt-4 rounded-b-[2.5rem] bg-burgundy p-6 pt-9 text-background shadow-xl sm:p-8 sm:pt-11">
             <TornPaperEdge />
 
-            {/* Decorative curved line */}
-            <svg
+            <div
               aria-hidden="true"
-              viewBox="0 0 180 100"
-              className="pointer-events-none absolute -right-4 -top-5 w-36 opacity-50"
-              fill="none"
+              className="pointer-events-none absolute -top-1 right-4 z-10 hidden w-44 opacity-60 sm:block"
             >
-              <path
-                d="M10 90C40 10 90 0 130 20C180 45 130 90 95 80C60 70 100 25 170 5"
-                stroke="#F8F6F2"
-                strokeWidth="1"
+              <CircuitTrace
+                color="var(--color-rose)"
+                accentColor="var(--color-butter)"
               />
-            </svg>
+            </div>
 
-            <div className="relative z-10 mb-7 flex items-center gap-4">
-              <h3 className="shrink-0 text-xs font-semibold tracking-[0.13em] sm:text-sm">
-                ENGINEERING CAPABILITIES
+            <div className="relative z-10 mb-6 flex items-center justify-between border-b border-background/30 pb-3">
+              <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-background sm:text-sm">
+                Engineering Specifications
               </h3>
 
-              <div className="h-px flex-1 bg-background/30" />
+              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-rose sm:text-[10px]">
+                Systems & Architecture
+              </span>
             </div>
 
             <div className="relative z-10 grid gap-x-6 sm:grid-cols-2">
@@ -181,7 +123,7 @@ export default function Skills() {
                 <article
                   key={group.number}
                   className={[
-                    "py-6",
+                    "py-5",
                     index < 2 ? "border-b border-background/25" : "",
                     index % 2 === 0
                       ? "sm:border-r sm:border-background/25 sm:pr-5"
@@ -192,25 +134,23 @@ export default function Skills() {
                   ].join(" ")}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose/70 font-serif text-xl text-burgundy">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose font-serif text-xl font-bold text-burgundy shadow-xs">
                       {group.icon}
                     </span>
 
-                    <div>
-                      <h4 className="text-sm font-medium leading-5 sm:text-base">
-                        {group.title}
-                      </h4>
-                    </div>
+                    <h4 className="text-sm font-bold leading-5 text-background sm:text-base">
+                      {group.title}
+                    </h4>
                   </div>
 
-                  <ul className="mt-4 space-y-2 pl-1">
+                  <ul className="mt-3.5 space-y-2 pl-1">
                     {group.skills.map((skill) => (
                       <li
                         key={skill}
                         className="flex items-start gap-2 text-xs leading-5 text-background/85 sm:text-sm"
                       >
-                        <span className="text-rose">•</span>
-                        {skill}
+                        <span className="shrink-0 text-butter">•</span>
+                        <span>{skill}</span>
                       </li>
                     ))}
                   </ul>
@@ -221,16 +161,16 @@ export default function Skills() {
         </div>
       </div>
 
-      {/* FOOTER */}
-      <div className="mt-14 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative z-10 mt-12 flex flex-col gap-4 border-t border-foreground/50 pt-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
-          <span className="font-serif text-2xl text-burgundy">✦</span>
-          <p className="text-[10px] tracking-[0.18em] text-muted">
+          <span className="font-serif text-xl text-burgundy">✦</span>
+
+          <p className="meta text-foreground">
             ALWAYS LEARNING. ALWAYS IMPROVING.
           </p>
         </div>
 
-        <p className="font-serif text-lg italic text-burgundy">
+        <p className="body font-serif italic text-burgundy!">
           Built with intention.
         </p>
       </div>

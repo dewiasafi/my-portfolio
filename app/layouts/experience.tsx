@@ -1,63 +1,6 @@
-
-const professionalExperience = [
-  {
-    year: "2026",
-    title: "Application Maintenance & Performance Optimization",
-    description:
-      "Focused on application stability, production issue resolution, and frontend performance improvements.",
-    achievements: [
-      "Maintained enterprise React.js microfrontend modules through bug fixes, feature enhancements, and code optimization.",
-      "Reduced initial JavaScript bundle size from approximately 9 MB to 7 MB (22%) through bundle analysis, dependency cleanup, and code splitting.",
-      "Conducted production Root Cause Analysis using Dynatrace, including investigating an Out-of-Memory issue during Excel export with backend engineers.",
-      "Improved application performance and Apdex based on user feedback and monitoring insights.",
-    ],
-  },
-  {
-    year: "2025",
-    title: "R&D & Application Maintenance",
-    description:
-      "Contributed to an R&D application development initiative before transitioning to the maintenance of an existing enterprise application.",
-    achievements: [
-      "Joined the R&D team to contribute to a new application development initiative.",
-      "Transitioned to maintaining an existing application, handling bug fixes and feature enhancements across its modules.",
-    ],
-  },
-  {
-    year: "2024",
-    title: "Frontend Application Development",
-    description:
-      "Started contributing to enterprise web application development, focusing on selected frontend modules.",
-    achievements: [
-      "Developed selected application modules using React.js.",
-      "Implemented frontend features and integrated REST APIs to support application workflows.",
-    ],
-  },
-];
-
-const internship = {
-  year: "2024",
-  title: "Frontend Developer Intern",
-  company: "Internship Company",
-  description:
-    "Supported frontend development by translating UI/UX designs into functional interfaces and assisting the development team.",
-  achievements: [
-    "Translated UI/UX designs into frontend interfaces.",
-    "Assisted developers with frontend implementation and application development tasks.",
-    "Collaborated with the development team throughout the development process.",
-  ],
-};
-
-const technologies = [
-  "React.js",
-  "TypeScript",
-  "Redux",
-  "TanStack",
-  "Microfrontend",
-  "REST API",
-  "Ant Design",
-  "Dynatrace",
-  "SonarQube",
-];
+import BlueprintGrid from "../components/blueprintGrid";
+import { getExperiences } from "@/lib/portfolio-data";
+import type { ExperienceMilestone } from "@/types/portfolio";
 
 function TimelineItem({
   year,
@@ -65,44 +8,29 @@ function TimelineItem({
   description,
   achievements,
   label,
-}: {
-  year: string;
-  title: string;
-  description: string;
-  achievements: string[];
-  label?: string;
-}) {
+}: ExperienceMilestone) {
   return (
-    <article className="relative pl-6 sm:pl-8">
-      <span className="absolute -left-1.25 top-1.5 h-2.5 w-2.5 rounded-full bg-burgundy ring-4 ring-background" />
+    <article className="relative pl-5 sm:pl-7 lg:pl-8">
+      <span className="absolute -left-1 top-2 h-2.5 w-2.5 rounded-full bg-burgundy ring-4 ring-background" />
 
-      <div className="mb-3 flex flex-wrap items-center gap-3">
-        <span className="text-xs font-medium tracking-[0.16em] text-burgundy">
-          {year}
-        </span>
+      <div className="mb-2 flex flex-wrap items-center gap-2 sm:gap-3">
+        <span className="meta text-burgundy">{year}</span>
 
         {label && (
-          <span className="bg-surface px-3 py-1 text-[10px] tracking-[0.14em] text-muted">
+          <span className="badge-editorial">
             {label}
           </span>
         )}
       </div>
 
-      <h4 className="font-serif text-xl leading-snug sm:text-2xl">
-        {title}
-      </h4>
+      <h4 className="heading-3">{title}</h4>
 
-      <p className="mt-3 max-w-xl text-sm leading-7 text-muted">
-        {description}
-      </p>
+      <p className="body mt-2 max-w-xl">{description}</p>
 
-      <ul className="mt-5 space-y-3">
+      <ul className="mt-3 space-y-2 border-l border-foreground/15 pl-3 sm:mt-4 sm:pl-4">
         {achievements.map((achievement) => (
-          <li
-            key={achievement}
-            className="flex gap-3 text-sm leading-7 text-foreground/80"
-          >
-            <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-burgundy/60" />
+          <li key={achievement} className="body flex gap-2">
+            <span className="shrink-0 font-bold text-burgundy">―</span>
             <span>{achievement}</span>
           </li>
         ))}
@@ -112,60 +40,62 @@ function TimelineItem({
 }
 
 export default function Experience() {
+  const { currentRole, milestones, earlyExperience, technologies } = getExperiences();
+
   return (
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="container-editorial py-20 sm:py-24 lg:py-28"
+      className="container-editorial section-padding relative"
     >
-      {/* Section heading */}
-      <div className="mb-14 grid gap-5 md:mb-20 md:grid-cols-[0.7fr_1.3fr]">
-        <p className="text-xs font-medium tracking-[0.2em] text-burgundy">
-          02 / EXPERIENCE
-        </p>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-1/4 hidden h-80 w-64 opacity-10 sm:block md:h-96 md:w-72 lg:w-80 lg:opacity-15"
+      >
+        <BlueprintGrid spacing={24} opacity={0.25} className="h-full w-full" />
+      </div>
 
-        <div>
-          <h2
-            id="experience-title"
-            className="max-w-2xl font-serif text-4xl leading-[1.05] tracking-[-0.045em] sm:text-5xl lg:text-6xl"
-          >
+      <div className="relative z-10 mb-9 border-b-2 border-foreground/70 pb-4 sm:mb-10 md:mb-12">
+        <div className="flex items-center justify-between">
+          <span className="section-index">
+            02 / EXPERIENCE
+          </span>
+        </div>
+
+        <div className="mt-5 grid gap-4 sm:mt-6 sm:gap-5 md:grid-cols-[0.9fr_1.1fr] md:items-end md:gap-7 lg:grid-cols-[0.8fr_1.2fr] lg:gap-6">
+          <h2 id="experience-title" className="heading-2">
             A journey of
             <br />
-            <span className="italic text-burgundy">
+            <span className="heading-accent">
               learning and building.
             </span>
           </h2>
 
-          <p className="mt-6 max-w-xl text-sm leading-7 text-muted sm:text-base">
-            From my first steps in frontend development to building,
-            maintaining, and optimizing enterprise web applications.
+          <p className="body max-w-xl">
+            From my first steps in frontend development to building, maintaining, and optimizing enterprise web applications.
           </p>
         </div>
       </div>
 
-      {/* Professional experience */}
-      <div className="grid gap-8 border-t border-border py-9 md:grid-cols-[0.7fr_1.3fr] md:gap-5 md:py-12">
+      <div className="relative z-10 grid gap-6 border-b border-foreground/20 py-8 sm:gap-8 sm:py-9 md:grid-cols-[0.85fr_1.15fr] md:gap-6 md:py-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-8">
         <div>
-          <p className="text-xs tracking-[0.16em] text-muted">
-            MAY 2024 — PRESENT
+          <p className="meta text-burgundy">
+            {currentRole.period}
           </p>
 
-          <h3 className="mt-3 font-serif text-2xl">
-            Frontend Developer
-          </h3>
+          <h3 className="heading-3 mt-2">{currentRole.title}</h3>
 
-          <p className="mt-2 text-sm text-muted">
-            Your Company Name
+          <p className="mt-1 text-sm font-semibold text-foreground/80">
+            {currentRole.company}
           </p>
 
-          <p className="mt-5 max-w-xs text-sm leading-7 text-muted">
-            Enterprise application development, maintenance, and
-            performance optimization.
+          <p className="body mt-3 max-w-xs sm:mt-4">
+            {currentRole.description}
           </p>
         </div>
 
-        <div className="relative space-y-10 before:absolute before:bottom-0 before:left-0 before:top-1.5 before:w-px before:bg-border">
-          {professionalExperience.map((experience, index) => (
+        <div className="relative space-y-8 before:absolute before:bottom-0 before:left-0 before:top-2 before:w-px before:bg-foreground/25 sm:space-y-10">
+          {milestones.map((experience, index) => (
             <TimelineItem
               key={experience.year}
               {...experience}
@@ -175,46 +105,42 @@ export default function Experience() {
         </div>
       </div>
 
-      {/* Internship experience */}
-      <div className="grid gap-8 border-t border-border py-9 md:grid-cols-[0.7fr_1.3fr] md:gap-5 md:py-12">
+      <div className="relative z-10 grid gap-6 border-b border-foreground/20 py-8 sm:gap-8 sm:py-9 md:grid-cols-[0.85fr_1.15fr] md:gap-6 md:py-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-8">
         <div>
-          <p className="text-xs tracking-[0.16em] text-muted">
-            BEFORE MAY 2024
+          <p className="meta text-muted">
+            {earlyExperience.period}
           </p>
 
-          <h3 className="mt-3 font-serif text-2xl">
-            Internship
+          <h3 className="heading-3 mt-2">
+            {earlyExperience.title}
           </h3>
 
-          <p className="mt-2 text-sm text-muted">
-            {internship.company}
+          <p className="mt-1 text-sm font-medium text-burgundy">
+            {earlyExperience.company}
           </p>
         </div>
 
-        <div className="relative before:absolute before:bottom-0 before:left-0 before:top-1.5 before:w-px before:bg-border">
+        <div className="relative before:absolute before:bottom-0 before:left-0 before:top-2 before:w-px before:bg-foreground/25">
           <TimelineItem
-            year={internship.year}
-            title={internship.title}
-            description={internship.description}
-            achievements={internship.achievements}
-            label="EARLY EXPERIENCE"
+            year={earlyExperience.year}
+            title={earlyExperience.title}
+            description={earlyExperience.description}
+            achievements={earlyExperience.achievements}
+            label="FOUNDATION"
           />
         </div>
       </div>
 
-      {/* Technologies */}
-      <div className="grid gap-5 border-t border-border pt-8 md:grid-cols-[0.7fr_1.3fr] md:gap-5">
-        <p className="text-xs tracking-[0.16em] text-muted">
-          TOOLS & TECHNOLOGIES
-        </p>
+      <div className="relative z-10 grid gap-3 pt-7 sm:gap-4 sm:pt-8 md:grid-cols-[0.85fr_1.15fr] md:gap-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-8">
+        <p className="meta text-foreground">TECHNOLOGIES</p>
 
         <div className="flex flex-wrap gap-2">
-          {technologies.map((technology) => (
+          {technologies.map((tech) => (
             <span
-              key={technology}
-              className="border border-border px-3 py-2 text-xs text-muted transition-colors duration-300 hover:border-burgundy hover:text-burgundy"
+              key={tech}
+              className="badge-tag"
             >
-              {technology}
+              {tech}
             </span>
           ))}
         </div>
