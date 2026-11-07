@@ -1,0 +1,61 @@
+{
+  "sectionNumber": "04 / SKILLS",
+  "title": "My tools",
+  "titleSub": "of the",
+  "titleHighlight": "trade & craft.",
+  "description": "Technologies and practices I use to build, maintain, and improve web applications.",
+  "footerMotto": "Built with intention.",
+  "footerSubtext": "ALWAYS LEARNING. ALWAYS IMPROVING.",
+  "techStack": [
+    "React.js",
+    "TypeScript",
+    "Next.js",
+    "JavaScript",
+    "Go (Golang)",
+    "Redux",
+    "TanStack",
+    "Ant Design"
+  ],
+  "capabilityGroups": [
+    {
+      "number": "01",
+      "icon": "▱",
+      "title": "Frontend Development",
+      "skills": [
+        "Responsive Web Development",
+        "Reusable UI Components",
+        "State Management"
+      ]
+    },
+    {
+      "number": "02",
+      "icon": "◎",
+      "title": "Backend & Integration",
+      "skills": [
+        "REST API Development",
+        "API Integration",
+        "Go Backend Development"
+      ]
+    },
+    {
+      "number": "03",
+      "icon": "◇",
+      "title": "Architecture & Performance",
+      "skills": [
+        "Microfrontend Architecture",
+        "Code Splitting",
+        "Performance Optimization"
+      ]
+    },
+    {
+      "number": "04",
+      "icon": "⌘",
+      "title": "Development Tools",
+      "skills": [
+        "Dynatrace",
+        "SonarQube",
+        "Git"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Experience",
+      "href": "#experience"
+    },
+    {
+      "label": "Work",
+      "href": "#work"
+    },
+    {
+      "label": "Skills",
+      "href": "#skills"
+    }
+  ],
+  "marquee": [
+    "REACT",
+    "TYPESCRIPT",
+    "WEB DEVELOPMENT",
+    "PERFORMANCE",
+    "UI/UX ARCHITECTURE",
+    "NEXT.JS",
+    "MICROFRONTEND"
+  ],
+  "cta": {
+    "label": "Let's Connect",
+    "href": "#contact"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "badge": "Let's Connect",
+  "title": "Have a project in mind?",
+  "titleHighlight": "Let's build together.",
+  "description": "I am always open to discussing new web application projects, frontend architecture, UI/UX collaborations, or technical consultations.",
+  "formTitle": "Send a Message",
+  "formSubtitle": "Fill out the dispatch form below and your message will arrive directly in my inbox.",
+  "socialHeading": "Find me on",
+  "socialLinks": [
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://linkedin.com/in/your-profile"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "href": "https://github.com/your-profile"
+    },
+    {
+      "id": "readcv",
+      "label": "Read.cv",
+      "href": "https://read.cv/your-profile"
+    }
+  ],
+  "toastSuccess": {
+    "title": "Message Sent!",
+    "message": "Thank you for reaching out. I will get back to you shortly."
+  }
+}

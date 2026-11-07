@@ -1,0 +1,63 @@
+{
+  "name": "Dewi Ayu Safitri",
+  "wordmarkFirst": "Dewi",
+  "wordmarkLast": "Ayu.",
+  "heroInitial": "D.",
+  "role": "Frontend Developer",
+  "location": "Jakarta - Indonesia",
+  "shortLocation": "Jakarta, ID",
+  "copyrightYear": 2026,
+  "resumeUrl": "/resume.pdf",
+  "heroRoleTag": "Frontend Developer",
+  "heroTitle": {
+    "line1": "Building digital",
+    "line2": "experiences with",
+    "highlight": "intention."
+  },
+  "heroDescription": "Frontend Developer with 2+ years of experience developing, maintaining, and improving web applications with a focus on usability and performance.",
+  "newspaper": {
+    "volume": "VOL. I · NO. 01",
+    "edition": "PORTFOLIO EDITION",
+    "city": "JAKARTA · INDONESIA",
+    "established": "EST. MMXXIV",
+    "quote": "Tools that feel quiet & useful",
+    "anno": "ANNO 2026",
+    "sectionEyebrow": "FRONT PAGE — DEVELOPER PROFILE",
+    "leadHeadline": "Frontend developer,",
+    "leadHighlight": "and craft maker.",
+    "leadDeck": "Building things for the web that feel quiet, intentional, and high-performing.",
+    "byline": "DEWI AYU SAFITRI",
+    "status": "ENTERPRISE APP DEVELOPMENT & OPTIMIZATION",
+    "website": "DEWIAYU.DEV"
+  },
+  "heroVisual": {
+    "tag": "A DIGITAL PRACTICE",
+    "captionLabel": "DESIGN MEETS CODE",
+    "captionTitle": "Thoughtfully built.",
+    "floatingBadge": "CODE WITH CARE ✳"
+  },
+  "about": {
+    "sectionNumber": "01 / About",
+    "sectionBadge": "A little about me",
+    "title": "Thoughtful by nature,",
+    "titleHighlight": "technical by craft.",
+    "paragraphs": [
+      "I’m a Frontend Developer with 2+ years of experience building and maintaining web applications. I enjoy turning complex requirements into interfaces that feel clear, intuitive, and reliable.",
+      "My work involves developing React-based applications, integrating APIs, troubleshooting production issues, and improving application performance. I value thoughtful implementation, maintainable code, and continuous learning."
+    ],
+    "highlights": [
+      {
+        "label": "Focus",
+        "value": "User experience"
+      },
+      {
+        "label": "Approach",
+        "value": "Thoughtful code"
+      },
+      {
+        "label": "Interest",
+        "value": "Web performance"
+      }
+    ]
+  }
+}

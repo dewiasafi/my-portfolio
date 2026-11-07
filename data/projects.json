@@ -1,0 +1,96 @@
+{
+  "sectionNumber": "03 / SELECTED WORK",
+  "title": "A selection of things I've built.",
+  "description": "A glimpse into my work, from enterprise applications to personal experiments and academic projects.",
+  "projects": [
+    {
+      "id": "enterprise-microfrontend",
+      "slug": "enterprise-microfrontend-application",
+      "number": "01",
+      "category": "Professional Project",
+      "status": "Production",
+      "role": "Frontend Developer",
+      "period": "2024 — Present",
+      "title": "Enterprise Microfrontend Application",
+      "description": "Enterprise-scale application with complex business workflows, REST API integrations, and modular frontend architecture.",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=85",
+      "imageAlt": "Analytics dashboard interface",
+      "technologies": [
+        "React.js",
+        "TypeScript",
+        "Redux",
+        "Microfrontend",
+        "REST API"
+      ],
+      "link": "#contact",
+      "featured": true,
+      "overview": [
+        "Developed and maintained enterprise-scale microfrontend modules designed to serve thousands of concurrent internal enterprise users with high reliability and strict SLA constraints.",
+        "Engineered reusable components, resolved production bottlenecks, and led frontend performance tuning that reduced initial bundle size by 22% through rigorous tree-shaking, code-splitting, and dependency auditing."
+      ],
+      "highlights": [
+        "Reduced initial JavaScript payload from ~9 MB to 7 MB (-22%) via code-splitting and dynamic chunk loading.",
+        "Conducted root-cause performance analysis using Dynatrace to troubleshoot telemetry bottlenecks.",
+        "Integrated microfrontend state isolation using Redux and TanStack Query to ensure module decoupling."
+      ]
+    },
+    {
+      "id": "momentum",
+      "slug": "momentum",
+      "number": "02",
+      "category": "Personal Project",
+      "status": "In Progress",
+      "role": "Creator & Fullstack Engineer",
+      "period": "2025 — 2026",
+      "title": "Momentum",
+      "description": "A personal web application currently under development, exploring product design, frontend architecture, and user experience.",
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=85",
+      "imageAlt": "Productivity dashboard interface",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "link": "#contact",
+      "featured": true,
+      "overview": [
+        "Momentum is an experimental web application designed to explore minimal editorial workflows, keyboard-driven navigation, and high-performance frontend state transitions.",
+        "Crafted with Next.js App Router, TypeScript, and Tailwind CSS, focusing on micro-interactions, responsive design ergonomics, and instant local-first state persistence."
+      ],
+      "highlights": [
+        "Architected with Next.js App Router utilizing Server Components and Partial Prerendering.",
+        "Implemented custom design system tokens for high-contrast accessibility and tactile interaction.",
+        "Optimized for sub-second page transitions and seamless cross-device synchronization."
+      ]
+    },
+    {
+      "id": "instrumentation-visualization",
+      "slug": "instrumentation-data-visualization",
+      "number": "03",
+      "category": "Academic Project",
+      "status": "Academic",
+      "role": "Instrumentation Researcher",
+      "period": "2024",
+      "title": "Instrumentation & Data Visualization",
+      "description": "An academic project inspired by instrumentation engineering, with a focus on measurement systems and data representation.",
+      "image": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&q=85",
+      "imageAlt": "Real-time instrumentation telemetry and data visualization charts interface",
+      "technologies": [
+        "Instrumentation",
+        "Data Analysis",
+        "Measurement Systems"
+      ],
+      "link": "#contact",
+      "featured": false,
+      "overview": [
+        "An engineering-focused project developed during academic research in instrumentation systems, dedicated to recording, parsing, and rendering physical sensor measurement streams into real-time visual charts.",
+        "Explored the intersection between physical signal processing and interactive digital visual telemetry interfaces."
+      ],
+      "highlights": [
+        "Rendered high-frequency sensor telemetry data into real-time interactive analytical graphs.",
+        "Calibrated measurement error tolerances and automated data validation pipelines.",
+        "Synthesized hardware telemetry principles with responsive web-based dashboards."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "sectionNumber": "02 / EXPERIENCE",
+  "title": "A journey of",
+  "titleHighlight": "learning and building.",
+  "description": "From my first steps in frontend development to building, maintaining, and optimizing enterprise web applications.",
+  "currentRole": {
+    "period": "MAY 2024 — PRESENT",
+    "title": "Frontend Developer",
+    "company": "Enterprise Technology",
+    "description": "Enterprise application development, maintenance, and performance optimization."
+  },
+  "milestones": [
+    {
+      "year": "2026",
+      "title": "Application Maintenance & Performance Optimization",
+      "description": "Focused on application stability, production issue resolution, and frontend performance improvements.",
+      "achievements": [
+        "Maintained enterprise React.js microfrontend modules through bug fixes, feature enhancements, and code optimization.",
+        "Reduced initial JavaScript bundle size from approximately 9 MB to 7 MB (22%) through bundle analysis, dependency cleanup, and code splitting.",
+        "Conducted production Root Cause Analysis using Dynatrace, including investigating an Out-of-Memory issue during Excel export with backend engineers.",
+        "Improved application performance and Apdex based on user feedback and monitoring insights."
+      ]
+    },
+    {
+      "year": "2025",
+      "title": "R&D & Application Maintenance",
+      "description": "Contributed to an R&D application development initiative before transitioning to the maintenance of an existing enterprise application.",
+      "achievements": [
+        "Joined the R&D team to contribute to a new application development initiative.",
+        "Transitioned to maintaining an existing application, handling bug fixes and feature enhancements across its modules."
+      ]
+    },
+    {
+      "year": "2024",
+      "title": "Frontend Application Development",
+      "description": "Started contributing to enterprise web application development, focusing on selected frontend modules.",
+      "achievements": [
+        "Developed selected application modules using React.js.",
+        "Implemented frontend features and integrated REST APIs to support application workflows."
+      ]
+    }
+  ],
+  "earlyExperience": {
+    "period": "BEFORE MAY 2024",
+    "year": "2024",
+    "title": "Frontend Developer Intern",
+    "company": "Internship Company",
+    "description": "Supported frontend development by translating UI/UX designs into functional interfaces and assisting the development team.",
+    "achievements": [
+      "Translated UI/UX designs into frontend interfaces.",
+      "Assisted developers with frontend implementation and application development tasks.",
+      "Collaborated with the development team throughout the development process."
+    ]
+  },
+  "technologies": [
+    "React.js",
+    "TypeScript",
+    "Redux",
+    "TanStack",
+    "Microfrontend",
+    "REST API",
+    "Ant Design",
+    "Dynatrace",
+    "SonarQube"
+  ]
+}
