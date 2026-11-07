@@ -2,7 +2,11 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { BiSend } from "react-icons/bi";
-import { BsCheckCircleFill, BsStars } from "react-icons/bs";
+import {
+  BsCheckCircleFill,
+  BsExclamationCircleFill,
+  BsStars,
+} from "react-icons/bs";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 import { HiOutlineDocumentText } from "react-icons/hi2";
 import Crosshair from "../components/crossHair";
@@ -32,11 +36,14 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export default function Contact() {
   const { socialLinks } = getContact();
+
   const [submitted, setSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const [formData, setFormData] = useState<ContactFormData>(initialFormData);
 
   const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
 
@@ -46,23 +53,54 @@ export default function Contact() {
     }));
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const recipient = "da.sfitr1@gmail.com";
-    const subject = encodeURIComponent(formData.subject || "Portfolio Inquiry");
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
+    setIsSending(true);
+    setErrorMessage("");
+    setSubmitted(false);
 
-    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: `[Portfolio Message] ${formData.subject.trim()}`,
+          message: formData.message.trim(),
+          from_name: formData.name.trim(),
+          botcheck: "",
+        }),
+      });
 
-    setSubmitted(true);
-    setFormData(initialFormData);
+      const result = await response.json();
 
-    setTimeout(() => {
-      setSubmitted(false);
-    }, 4000);
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || "Failed to send your message. Please try again.",
+        );
+      }
+
+      setSubmitted(true);
+      setFormData(initialFormData);
+
+      setTimeout(() => {
+        setSubmitted(false);
+      }, 4000);
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -79,9 +117,7 @@ export default function Contact() {
           <BsCheckCircleFill className="h-6 w-6 shrink-0 text-butter" />
 
           <div>
-            <h4 className="text-sm font-bold">
-              Message Sent!
-            </h4>
+            <h4 className="text-sm font-bold">Message Sent!</h4>
 
             <p className="text-xs text-background/80">
               Thank you for reaching out. I will get back to you shortly.
@@ -94,14 +130,10 @@ export default function Contact() {
         <div className="flex items-center gap-3">
           <span className="h-2 w-2 bg-burgundy" />
 
-          <p className="section-tag">
-            SECTION V · DISPATCH & CORRESPONDENCE
-          </p>
+          <p className="section-tag">SECTION V · DISPATCH & CORRESPONDENCE</p>
         </div>
 
-        <span className="section-index">
-          LET&apos;S CONNECT
-        </span>
+        <span className="section-index">LET&apos;S CONNECT</span>
       </div>
 
       <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -112,10 +144,7 @@ export default function Contact() {
               Let&apos;s Connect
             </span>
 
-            <h2
-              id="contact-title"
-              className="heading-2 max-w-lg"
-            >
+            <h2 id="contact-title" className="heading-2 max-w-lg">
               Have a project in mind?
               <span className="mt-1 block heading-accent">
                 Let&apos;s build together.
@@ -123,14 +152,14 @@ export default function Contact() {
             </h2>
 
             <p className="body mt-6 max-w-lg text-foreground/85">
-              I am always open to discussing new web application projects, frontend architecture, UI/UX collaborations, or technical consultations.
+              I am always open to discussing new web application projects,
+              frontend architecture, UI/UX collaborations, or technical
+              consultations.
             </p>
           </div>
 
           <div className="space-y-4 border-t border-foreground/30 pt-6">
-            <p className="meta text-burgundy">
-              Find me on · DIRECTORY
-            </p>
+            <p className="meta text-burgundy">Find me on · DIRECTORY</p>
 
             <div className="flex flex-wrap gap-3">
               {socialLinks.map(({ id, label, href }) => {
@@ -168,21 +197,37 @@ export default function Contact() {
           </div>
 
           <div className="relative z-10">
-            <h3 className="heading-3 text-background!">
-              Send a Message
-            </h3>
+            <h3 className="heading-3 text-background!">Send a Message</h3>
 
             <p className="mt-2 max-w-lg text-sm leading-relaxed text-background/80">
-              Fill out the dispatch form below and your message will arrive directly in my inbox.
+              Fill out the dispatch form below and your message will arrive
+              directly in my inbox.
             </p>
+
+            {errorMessage && (
+              <div
+                role="alert"
+                aria-live="assertive"
+                className="mt-4 flex items-start gap-3 rounded-lg border border-rose/35 bg-rose/10 px-4 py-3.5 text-background"
+              >
+                <BsExclamationCircleFill className="mt-0.5 h-4 w-4 shrink-0 text-rose" />
+
+                <div className="space-y-1">
+                  <p className="body font-semibold! text-background!">
+                    Message could not be sent
+                  </p>
+
+                  <p className="body leading-relaxed! text-background/75!">
+                    {errorMessage}
+                  </p>
+                </div>
+              </div>
+            )}
 
             <form onSubmit={handleSubmit} className="mt-8 space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <label
-                    htmlFor="name"
-                    className="label-form"
-                  >
+                  <label htmlFor="name" className="label-form">
                     Your Name
                   </label>
 
@@ -200,10 +245,7 @@ export default function Contact() {
                 </div>
 
                 <div className="space-y-2">
-                  <label
-                    htmlFor="email"
-                    className="label-form"
-                  >
+                  <label htmlFor="email" className="label-form">
                     Email Address
                   </label>
 
@@ -222,10 +264,7 @@ export default function Contact() {
               </div>
 
               <div className="space-y-2">
-                <label
-                  htmlFor="subject"
-                  className="label-form"
-                >
+                <label htmlFor="subject" className="label-form">
                   Subject
                 </label>
 
@@ -242,10 +281,7 @@ export default function Contact() {
               </div>
 
               <div className="space-y-2">
-                <label
-                  htmlFor="message"
-                  className="label-form"
-                >
+                <label htmlFor="message" className="label-form">
                   Message
                 </label>
 
@@ -261,13 +297,22 @@ export default function Contact() {
                 />
               </div>
 
+              {/* Honeypot anti-spam field */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="hidden"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+
               <button
                 type="submit"
-                className="btn-primary group w-full sm:w-auto"
+                disabled={isSending}
+                className="btn-primary group w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <span>Send Dispatch</span>
-
-                <BiSend className="ml-2.5 h-4 w-4 transition-transform group-hover:translate-x-1 text-foreground! group-hover:text-butter!" />
+                <span>{isSending ? "Sending..." : "Send Message"}</span>
+                <BiSend className="ml-2.5 h-4 w-4 text-foreground transition-transform duration-200 group-hover:translate-x-0.5" />{" "}
               </button>
             </form>
           </div>
