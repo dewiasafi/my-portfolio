@@ -1,92 +1,77 @@
+import Crosshair from "../components/crossHair";
+import HeroVisual from "../components/heroVisual";
 import Marquee from "../components/marquee";
+import TechnicalOrb from "../components/technicalOrb";
+import { getNavigation, getProfile } from "@/lib/portfolio-data";
 
 export default function Home() {
+  const profile = getProfile();
+  const navigation = getNavigation();
+
   return (
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="container-editorial py-16 sm:py-18 lg:py-16"
+      className="container-editorial relative pb-16 pt-6 sm:pb-20 sm:pt-8"
     >
-      <div className="hero-layout">
-        <div className="relative z-10 min-w-0">
-          <p className="hero-role">
-            <span className="flex items-center gap-3">
-              <span className="hidden h-px w-8 bg-burgundy sm:block" />
-              Frontend Developer
-            </span>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 top-0 z-0 hidden opacity-25 lg:block"
+      >
+        <TechnicalOrb size={340} blur={20} />
+      </div>
 
-            <span className="hero-role-divider hidden sm:inline">·</span>
+      <div className="relative z-10 mb-4 sm:mb-5">
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-burgundy">
+          FRONT PAGE — DEVELOPER PROFILE
+        </p>
+      </div>
 
-            <span className="text-foreground">
-              Jakarta - Indonesia
-            </span>
-          </p>
-          <h1 id="hero-title" className="hero-title connect-highlight">
-            Building digital
+      <div className="hero-layout relative z-10">
+        <div className="relative z-10 min-w-0 pr-0 lg:pr-8">
+          <h1 id="hero-title" className="heading font-bold text-foreground mb-4 sm:mb-6">
+            Frontend developer
             <br />
-            experiences with
-            <br />
-            <span className="italic text-burgundy">
-              intention.
+            <span className="font-normal italic text-burgundy">
+              and craft maker
             </span>
           </h1>
 
-          <p className="hero-description">
-            Frontend Developer with 2+ years of experience
-            developing, maintaining, and improving web
-            applications with a focus on usability and
-            performance.
+          <p className="connect-highlight my-2 max-w-2xl font-serif leading-relaxed text-foreground/85 subtitle">
+            {profile.highlight}
           </p>
-        </div>
 
+          <p className="mt-10 max-w-xl leading-8 text-muted sm:text-base sm:leading-8">
+            <span className="font-semibold uppercase tracking-wider text-foreground">
+              {profile.shortLocation} —{" "}
+            </span>
+            {profile.description}
+          </p>
 
-        <div aria-hidden="true" className="hero-visual">
-          <div className="relative isolate aspect-4/5 overflow-hidden border border-border bg-surface p-[6%]">
-            <div className="relative z-10 flex items-center justify-between border-b border-border pb-[6%]">
-              <span className="text-[clamp(6px,0.8vw,10px)] tracking-[0.18em] text-muted">
-                A DIGITAL PRACTICE
-              </span>
-            </div>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#work" className="btn-primary">
+              Explore
+            </a>
 
-            <div className="absolute left-[12%] top-[22%] aspect-square w-[72%] rounded-full bg-rose" />
-
-            <div className="absolute right-[8%] top-[32%] aspect-square w-[66%] rotate-12 border border-burgundy" />
-
-            <div className="absolute left-[21%] top-[40%] flex aspect-square w-[58%] items-center justify-center rounded-full bg-burgundy">
-              <span className="font-serif text-[clamp(2rem,5vw,4.5rem)] italic text-background">
-                D.
-              </span>
-            </div>
-
-            <div className="absolute bottom-[6%] left-[6%] right-[6%] z-10 flex items-end justify-between border-t border-border pt-[4%]">
-              <div className="min-w-0">
-                <p className="mb-1 text-[clamp(6px,0.8vw,10px)] tracking-[0.12em] text-muted">
-                  DESIGN MEETS CODE
-                </p>
-                <p className="font-serif text-[clamp(0.7rem,1.5vw,1.125rem)] italic leading-tight">
-                  Thoughtfully built.
-                </p>
-              </div>
-
-              <span className="mb-1 ml-2 h-3 w-3 shrink-0 bg-butter sm:h-4 sm:w-4" />
-            </div>
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              Curriculum Vitae (PDF)
+            </a>
           </div>
-
-          <span className="absolute -right-2 top-[10%] z-20 bg-butter px-2 py-2 text-[clamp(6px,0.7vw,10px)] tracking-wider sm:-right-3 sm:px-3">
-            CODE WITH CARE ✳
-          </span>
         </div>
 
+        <div className="hero-visual-background">
+          <HeroVisual initial={profile.heroInitial} />
+        </div>
       </div>
-
 
       <div className="hero-bottom">
-        <Marquee
-          items={["REACT", "TYPESCRIPT", "WEB DEVELOPMENT"]}
-          duration={45}
-        />
+        <Marquee items={navigation.marquee} duration={90} />
       </div>
-
     </section>
   );
 }

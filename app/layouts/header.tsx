@@ -16,7 +16,7 @@ export default function Header() {
         </span>
 
         <span className="meta col-start-2 row-start-2 text-right lg:col-start-3 lg:row-start-1">
-          JAKARTA · INDONESIA
+          {profile.location}
         </span>
       </div>
 

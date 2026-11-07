@@ -1,41 +1,14 @@
 {
   "name": "Dewi Ayu Safitri",
+  "resumeUrl": "/resume.pdf",
+  "highlight": "Building things for the web that feel quiet, intentional, and high-performing",
+  "description": "Frontend Developer with 2+ years of experience developing, maintaining, and improving web applications with a focus on usability and performance.",
   "wordmarkFirst": "Dewi",
   "wordmarkLast": "Ayu.",
   "heroInitial": "D.",
   "role": "Frontend Developer",
   "location": "Jakarta - Indonesia",
   "shortLocation": "Jakarta, ID",
-  "copyrightYear": 2026,
-  "resumeUrl": "/resume.pdf",
-  "heroRoleTag": "Frontend Developer",
-  "heroTitle": {
-    "line1": "Building digital",
-    "line2": "experiences with",
-    "highlight": "intention."
-  },
-  "heroDescription": "Frontend Developer with 2+ years of experience developing, maintaining, and improving web applications with a focus on usability and performance.",
-  "newspaper": {
-    "volume": "VOL. I · NO. 01",
-    "edition": "PORTFOLIO EDITION",
-    "city": "JAKARTA · INDONESIA",
-    "established": "EST. MMXXIV",
-    "quote": "Tools that feel quiet & useful",
-    "anno": "ANNO 2026",
-    "sectionEyebrow": "FRONT PAGE — DEVELOPER PROFILE",
-    "leadHeadline": "Frontend developer,",
-    "leadHighlight": "and craft maker.",
-    "leadDeck": "Building things for the web that feel quiet, intentional, and high-performing.",
-    "byline": "DEWI AYU SAFITRI",
-    "status": "ENTERPRISE APP DEVELOPMENT & OPTIMIZATION",
-    "website": "DEWIAYU.DEV"
-  },
-  "heroVisual": {
-    "tag": "A DIGITAL PRACTICE",
-    "captionLabel": "DESIGN MEETS CODE",
-    "captionTitle": "Thoughtfully built.",
-    "floatingBadge": "CODE WITH CARE ✳"
-  },
   "about": {
     "sectionNumber": "01 / About",
     "sectionBadge": "A little about me",
