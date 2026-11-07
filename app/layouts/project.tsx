@@ -65,10 +65,6 @@ export default function Project() {
                   color="var(--color-foreground)"
                 />
               </div>
-
-              <span className="badge-tag absolute bottom-4 left-4 border-foreground/30 bg-background/95 font-bold tracking-[0.16em]">
-                NO. {project.number}
-              </span>
             </div>
 
             <div className="mt-5">
