@@ -142,7 +142,7 @@ svg {
    ========================================================= */
 
 .title {
-  @apply font-serif text-[clamp(1.8rem,7.5vw,6.5rem)] font-bold leading-[1.05] tracking-tight text-foreground;
+  @apply font-serif text-[clamp(1.8rem,7.5vw,6.5rem)] leading-[1.05] tracking-tight text-foreground;
 }
 
 .subtitle {

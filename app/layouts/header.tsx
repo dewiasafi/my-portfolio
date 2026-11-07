@@ -3,21 +3,20 @@ import { getNavigation, getProfile } from "@/lib/portfolio-data";
 export default function Header() {
   const profile = getProfile();
   const navigation = getNavigation();
-  const newspaper = profile.newspaper;
 
   return (
     <header className="container-editorial pt-6 pb-2">
       <div className="grid grid-cols-2 items-center gap-2 py-1 lg:grid-cols-3">
         <span className="meta col-span-2 row-start-1 text-center lg:col-span-1 lg:col-start-2">
-          {newspaper?.edition ?? "PORTFOLIO EDITION"}
+          PORTFOLIO EDITION
         </span>
 
         <span className="meta col-start-1 row-start-2 text-left lg:col-start-1 lg:row-start-1">
-          {newspaper?.volume ?? "VOL. I · NO. 01"}
+         VOL. I · NO. 01
         </span>
 
         <span className="meta col-start-2 row-start-2 text-right lg:col-start-3 lg:row-start-1">
-          {newspaper?.city ?? "JAKARTA · INDONESIA"}
+          JAKARTA · INDONESIA
         </span>
       </div>
 
@@ -27,7 +26,7 @@ export default function Header() {
         <a
           href="#home"
           aria-label={`${profile.name}, back to front page`}
-          className="title max-w-full transition-opacity hover:opacity-90"
+          className="title max-w-full font-bold transition-opacity hover:opacity-90"
         >
           {profile.name}
         </a>
