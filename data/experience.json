@@ -1,62 +1,87 @@
+
 {
   "currentRole": {
     "period": "MAY 2024 — PRESENT",
     "title": "Frontend Developer",
-    "company": "Enterprise Technology",
-    "description": "Enterprise application development, maintenance, and performance optimization."
+    "company": "PT Mediatama Indo Teknologi",
+    "description": "Developing and maintaining enterprise web applications using React.js and microfrontend architecture, with a focus on application functionality, code quality, collaboration, and frontend performance."
   },
   "milestones": [
     {
       "year": "2026",
-      "title": "Application Maintenance & Performance Optimization",
-      "description": "Focused on application stability, production issue resolution, and frontend performance improvements.",
+      "title": "Enterprise Application Maintenance & Performance Optimization",
+      "description": "Focused on maintaining enterprise microfrontend applications, resolving production issues, and improving application performance and code quality.",
       "achievements": [
-        "Maintained enterprise React.js microfrontend modules through bug fixes, feature enhancements, and code optimization.",
-        "Reduced initial JavaScript bundle size from approximately 9 MB to 7 MB (22%) through bundle analysis, dependency cleanup, and code splitting.",
-        "Conducted production Root Cause Analysis using Dynatrace, including investigating an Out-of-Memory issue during Excel export with backend engineers.",
-        "Improved application performance and Apdex based on user feedback and monitoring insights."
+        "Developed and maintained 10+ React.js enterprise microfrontend modules for the Directorate General of Customs and Excise (Bea Cukai).",
+        "Investigated duplicate component mounting issues in the microfrontend architecture, including the BrowsePerusahaan module, and worked with route containers and component lifecycle management.",
+        "Integrated REST APIs into complex enterprise workflows, handling query parameters, response data mapping, and loading states using Redux Thunk.",
+        "Reduced the initial JavaScript bundle size from approximately 9 MB to 7 MB (22.2%) through dependency analysis, duplicate dependency removal, and code splitting optimization.",
+        "Investigated a critical Out-of-Memory (OOM) issue during large-scale Excel exports in collaboration with backend engineers, involving pagination, Promise.allSettled(), and request retry mechanisms.",
+        "Performed production Root Cause Analysis using Dynatrace to investigate execution flows, latency, Apdex metrics, and potential stale JavaScript chunks after deployment.",
+        "Improved code quality and reduced technical debt by resolving SonarQube findings and refactoring complex components and conditional logic."
       ]
     },
-    {
-      "year": "2025",
-      "title": "R&D & Application Maintenance",
-      "description": "Contributed to an R&D application development initiative before transitioning to the maintenance of an existing enterprise application.",
-      "achievements": [
-        "Joined the R&D team to contribute to a new application development initiative.",
-        "Transitioned to maintaining an existing application, handling bug fixes and feature enhancements across its modules."
-      ]
-    },
-    {
-      "year": "2024",
-      "title": "Frontend Application Development",
-      "description": "Started contributing to enterprise web application development, focusing on selected frontend modules.",
-      "achievements": [
-        "Developed selected application modules using React.js.",
-        "Implemented frontend features and integrated REST APIs to support application workflows."
-      ]
-    }
+  {
+    "year": "2025",
+    "title": "Enterprise Application Maintenance & Feature Enhancement",
+    "description": "Expanded responsibilities from developing selected application modules to maintaining the entire set of modules developed in 2024, including modules originally developed by other team members.",
+    "achievements": [
+      "Took responsibility for maintaining all enterprise application modules developed in 2024, including modules not originally developed by myself.",
+      "Resolved bugs, fixed existing feature issues, and improved application workflows across multiple modules.",
+      "Implemented additional features and functionality based on evolving user and business requirements.",
+      "Maintained frontend and backend integration through RESTful APIs in collaboration with backend developers.",
+      "Improved existing frontend components while maintaining responsive layouts, cross-browser compatibility, and application functionality.",
+      "Maintained code quality by addressing SonarQube findings and reducing technical debt.",
+      "Collaborated with other developers through code reviews and technical discussions to maintain consistency across application modules."
+    ]
+  },
+  {
+    "year": "2024",
+    "title": "Selected Module Development & Technical Documentation",
+    "description": "Assigned to develop selected modules within an enterprise application, focusing on implementing new features and documenting technical implementations to support system documentation.",
+    "achievements": [
+      "Assigned to develop selected modules within an enterprise application using React.js and microfrontend architecture.",
+      "Developed new frontend features and integrated RESTful APIs to support application workflows.",
+      "Implemented responsive user interfaces and interactive components for assigned modules.",
+      "Prepared technical implementation documentation to assist technical writers in creating detailed design documents and user manuals.",
+      "Documented feature behavior, implementation details, and application workflows to support knowledge transfer and system documentation.",
+      "Collaborated with backend developers and other frontend developers to integrate functionalities and maintain consistency across modules."
+    ]
+  }
+
   ],
   "earlyExperience": {
-    "period": "BEFORE MAY 2024",
+    "period": "MARCH — APRIL 2024",
     "year": "2024",
     "title": "Frontend Developer Intern",
-    "company": "Internship Company",
-    "description": "Supported frontend development by translating UI/UX designs into functional interfaces and assisting the development team.",
+    "company": "PT Toyota Motor Manufacturing Indonesia",
+    "description": "Implemented responsive user interfaces from Figma designs using React.js and TypeScript, with an emphasis on reusable components and consistent UI implementation.",
     "achievements": [
-      "Translated UI/UX designs into frontend interfaces.",
-      "Assisted developers with frontend implementation and application development tasks.",
-      "Collaborated with the development team throughout the development process."
+      "Translated UI designs and wireframes from Figma into functional React.js and TypeScript interfaces.",
+      "Built reusable UI components, including input fields, buttons, cards, and navigation elements.",
+      "Implemented responsive layouts aligned with the internal design system.",
+      "Developed state-based UI interactions using structured local component state."
     ]
   },
   "technologies": [
     "React.js",
     "TypeScript",
+    "JavaScript",
     "Redux",
-    "TanStack",
+    "Redux Thunk",
     "Microfrontend",
     "REST API",
     "Ant Design",
+    "Keycloak",
+    "Webpack",
+    "Bundle Analyzer",
+    "Code Splitting",
+    "Lazy Loading",
     "Dynatrace",
-    "SonarQube"
+    "Apdex",
+    "Nginx",
+    "SonarQube",
+    "Promise.allSettled()",
+    "Figma"
   ]
 }

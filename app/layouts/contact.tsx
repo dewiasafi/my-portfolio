@@ -152,9 +152,8 @@ export default function Contact() {
             </h2>
 
             <p className="body mt-6 max-w-lg text-foreground/85">
-              I am always open to discussing new web application projects,
-              frontend architecture, UI/UX collaborations, or technical
-              consultations.
+              I'm always open to meaningful conversations about frontend development, 
+              engineering challenges, and new opportunities to build impactful digital experiences.
             </p>
           </div>
 

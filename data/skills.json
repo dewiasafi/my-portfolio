@@ -1,13 +1,18 @@
 {
   "techStack": [
     "React.js",
+    "JavaScript",
     "TypeScript",
     "Next.js",
-    "JavaScript",
-    "Go (Golang)",
     "Redux",
     "TanStack",
-    "Ant Design"
+    "Ant Design",
+    "Microfrontend",
+    "REST API",
+    "Dynatrace",
+    "SonarQube",
+    "Git",
+    "Go (Golang)"
   ],
   "capabilityGroups": [
     {
@@ -15,19 +20,22 @@
       "icon": "▱",
       "title": "Frontend Development",
       "skills": [
-        "Responsive Web Development",
+        "React Application Development",
+        "Feature Development & Enhancement",
         "Reusable UI Components",
-        "State Management"
+        "State Management",
+        "Responsive Web Development"
       ]
     },
     {
       "number": "02",
       "icon": "◎",
-      "title": "Backend & Integration",
+      "title": "API & Application Integration",
       "skills": [
-        "REST API Development",
-        "API Integration",
-        "Go Backend Development"
+        "REST API Integration",
+        "Frontend-Backend Integration",
+        "Complex Application Workflows",
+        "Asynchronous Data Handling"
       ]
     },
     {
@@ -36,18 +44,22 @@
       "title": "Architecture & Performance",
       "skills": [
         "Microfrontend Architecture",
+        "Bundle Size Optimization",
         "Code Splitting",
-        "Performance Optimization"
+        "Frontend Performance Optimization"
       ]
     },
     {
       "number": "04",
       "icon": "⌘",
-      "title": "Development Tools",
+      "title": "Maintenance & Quality",
       "skills": [
-        "Dynatrace",
-        "SonarQube",
-        "Git"
+        "Enterprise Application Maintenance",
+        "Production Issue Troubleshooting",
+        "Performance Monitoring & Analysis",
+        "Root Cause Analysis",
+        "Code Quality Analysis",
+        "Technical Documentation"
       ]
     }
   ]

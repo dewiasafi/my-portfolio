@@ -4,9 +4,10 @@
   "location": "Jakarta - Indonesia",
   "shortLocation": "Jakarta, ID",
   "resumeUrl": "/resume.pdf",
-  "description": "Frontend Developer with 2+ years of experience developing, maintaining, and improving web applications with a focus on usability and performance.",
+  "title": "Building digital experiences with intention.",
+  "description": "Frontend Developer with 2+ years of experience building, maintaining, and optimizing enterprise web applications.",
   "aboutParagraphs": [
-    "I’m a Frontend Developer with 2+ years of experience building and maintaining web applications. I enjoy turning complex requirements into interfaces that feel clear, intuitive, and reliable.",
-    "My work involves developing React-based applications, integrating APIs, troubleshooting production issues, and improving application performance. I value thoughtful implementation, maintainable code, and continuous learning."
+    "I’m a Frontend Developer with 2+ years of experience working on enterprise web applications. I focus on building reliable, maintainable interfaces and turning complex requirements into intuitive user experiences.",
+    "My experience includes developing React-based features, maintaining microfrontend applications, integrating REST APIs, and troubleshooting production issues. I’m particularly interested in application performance, code quality, and building solutions that remain reliable as systems evolve."
   ]
 }
