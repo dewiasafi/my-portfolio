@@ -1,42 +1,22 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { FiArrowLeft, FiExternalLink, FiGithub, FiCheckCircle } from "react-icons/fi";
+import { FiArrowLeft, FiCheckCircle } from "react-icons/fi";
 import Crosshair from "@/app/components/crossHair";
 import Footer from "@/app/layouts/footer";
 import { getProjectBySlug, getProjects } from "@/lib/portfolio-data";
-import type { Project } from "@/types/portfolio";
+import {
+  PROJECT_CATEGORY_CONFIG,
+  PROJECT_STATUS_CONFIG,
+} from "@/types/portfolio";
 
-export async function generateStaticParams() {
+export function generateStaticParams() {
   const projects = getProjects();
+
   return projects.map((project) => ({
     slug: project.slug,
   }));
 }
-
-const fallbackDummyProject: Project = {
-  id: "demo-project",
-  slug: "demo",
-  number: "01",
-  category: "Featured Showcase",
-  status: "Production Ready",
-  role: "Lead Frontend Engineer",
-  period: "2024 — 2026",
-  title: "Enterprise Web Architecture & Performance System",
-  description: "A comprehensive case study exploring scalable interface engineering, microfrontend state isolation, and modern web telemetry.",
-  image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=85",
-  imageAlt: "Interface analytics and performance monitoring dashboard",
-  technologies: ["React.js", "TypeScript", "Next.js", "Redux", "Tailwind CSS", "REST API"],
-  overview: [
-    "This project represents a mission-critical initiative designed to optimize frontend delivery pipelines and elevate user ergonomics across distributed module architectures.",
-    "Engineered with strict accessibility standards, predictable state synchronizations, and sub-second asset hydration, ensuring seamless workflows under high concurrency."
-  ],
-  highlights: [
-    "Reduced initial JavaScript payload footprint by over 22% through aggressive tree-shaking and module code-splitting.",
-    "Formulated modular state boundary contracts preventing memory leaks and cross-module re-renders.",
-    "Integrated automated telemetry and error-tracking monitoring to achieve rapid incident root-cause diagnosis."
-  ]
-};
 
 export default async function ProjectDetailPage({
   params,
@@ -44,7 +24,22 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug) || fallbackDummyProject;
+  const project = getProjectBySlug(slug);
+
+  if (!project) {
+    notFound();
+  }
+
+  const detail = project.detail;
+
+  const categoryLabel = PROJECT_CATEGORY_CONFIG[project.category].label;
+
+  const statusLabel = project.status
+    ? PROJECT_STATUS_CONFIG[project.status].label
+    : "Not specified";
+
+  const roleLabel = detail.role || "Frontend Developer";
+  const periodLabel = detail.period || "Not specified";
 
   return (
     <main className="container-editorial min-h-screen bg-background text-foreground">
@@ -59,9 +54,13 @@ export default async function ProjectDetailPage({
           </Link>
 
           <div className="flex items-center gap-3 text-[9px] font-bold uppercase tracking-[0.2em] text-foreground/70 sm:text-[10px]">
-            <span>CASE DOSSIER · NO. {project.number}</span>
-            <span>·</span>
-            <span>{project.period || "2024 — 2026"}</span>
+            <span>CASE DOSSIER · {project.id}</span>
+            {detail.period && (
+              <>
+                <span>·</span>
+                <span>{detail.period}</span>
+              </>
+            )}
           </div>
         </div>
 
@@ -71,7 +70,7 @@ export default async function ProjectDetailPage({
           <div className="mb-4 flex items-center gap-3">
             <span className="h-2 w-2 bg-burgundy" />
             <p className="section-tag">
-              {project.category} · SPECIAL ARCHIVAL REPORT
+              {categoryLabel} · SPECIAL ARCHIVAL REPORT
             </p>
           </div>
 
@@ -84,39 +83,45 @@ export default async function ProjectDetailPage({
           </p>
         </div>
 
-        <div className="grid grid-cols-2 divide-y divide-foreground/20 border-y border-foreground/30 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        <div
+          className={`grid grid-cols-2 divide-y divide-foreground/20 border-y border-foreground/30 sm:grid-cols-4 sm:divide-y-0 ${
+            detail.period ? "sm:divide-x" : "sm:grid-cols-3 sm:divide-x"
+          }`}
+        >
           <div className="p-3 sm:p-4">
             <span className="meta block text-muted">ROLE</span>
             <p className="mt-1 font-serif text-sm font-semibold text-foreground sm:text-base">
-              {project.role || "Frontend Developer"}
+              {roleLabel}
             </p>
           </div>
 
-          <div className="p-3 sm:p-4">
-            <span className="meta block text-muted">TIMELINE</span>
-            <p className="mt-1 font-serif text-sm font-semibold text-foreground sm:text-base">
-              {project.period || "2024 — Present"}
-            </p>
-          </div>
+          {detail.period && (
+            <div className="p-3 sm:p-4">
+              <span className="meta block text-muted">TIMELINE</span>
+              <p className="mt-1 font-serif text-sm font-semibold text-foreground sm:text-base">
+                {detail.period}
+              </p>
+            </div>
+          )}
 
           <div className="p-3 sm:p-4">
             <span className="meta block text-muted">STATUS</span>
             <p className="mt-1 font-serif text-sm font-semibold text-burgundy sm:text-base">
-              {project.status || "Production"}
+              {statusLabel}
             </p>
           </div>
 
           <div className="p-3 sm:p-4">
             <span className="meta block text-muted">CLIENT / CATEGORY</span>
             <p className="mt-1 font-serif text-sm font-semibold text-foreground sm:text-base">
-              {project.category}
+              {categoryLabel}
             </p>
           </div>
         </div>
       </header>
 
       <section className="py-8 sm:py-12">
-        <div className="relative aspect-16/9 w-full overflow-hidden border-2 border-foreground/80 bg-surface shadow-md">
+        <div className="relative aspect-video w-full overflow-hidden border-2 border-foreground/80 bg-surface shadow-md">
           <Image
             src={project.image}
             alt={project.imageAlt || project.title}
@@ -136,12 +141,12 @@ export default async function ProjectDetailPage({
           </div>
 
           <span className="absolute bottom-4 left-4 border border-foreground/40 bg-background/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-foreground sm:text-xs">
-            ARCHIVAL PLATE NO. {project.number}
+            ARCHIVAL PLATE · {project.id}
           </span>
         </div>
 
         <p className="mt-3 text-right font-serif text-[11px] italic text-muted sm:text-xs">
-          Fig. 1.0 — Visual interface telemetry and architectural layout representation.
+          Fig. 1.0 — Project visual representation.
         </p>
       </section>
 
@@ -157,41 +162,116 @@ export default async function ProjectDetailPage({
               </div>
 
               <div className="mt-6 space-y-4">
-                {project.overview && project.overview.length > 0 ? (
-                  project.overview.map((paragraph, index) => (
-                    <p
-                      key={index}
-                      className={
-                        index === 0
-                          ? "body font-semibold text-foreground!"
-                          : "body"
-                      }
-                    >
-                      {paragraph}
-                    </p>
-                  ))
-                ) : (
-                  <>
-                    <p className="body font-semibold text-foreground!">
-                      Designed and engineered to resolve high-complexity enterprise workflows, modernizing client-side interaction patterns while safeguarding runtime predictability.
-                    </p>
-                    <p className="body">
-                      The core architecture isolates critical feature dependencies, minimizing bundle overhead and maintaining strict type boundaries across REST API endpoints.
-                    </p>
-                  </>
-                )}
+                {detail.overview.map((paragraph, index) => (
+                  <p
+                    key={index}
+                    className={
+                      index === 0
+                        ? "body font-semibold text-foreground!"
+                        : "body"
+                    }
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+                {/* System Architecture */}
+                {detail.diagrams?.length ? (
+                  <section className="space-y-6">
+                    <div className="flex items-center gap-3 border-b border-foreground/20 pb-3">
+                      <span className="h-2 w-2 bg-burgundy" />
+                      <h2 className="meta text-burgundy">
+                        SYSTEM ARCHITECTURE
+                      </h2>
+                    </div>
+
+                    {detail.diagrams.map((diagram) => (
+                      <div key={diagram.id}>
+                        <h3 className="font-serif text-xl font-semibold text-foreground sm:text-2xl">
+                          {diagram.title}
+                        </h3>
+
+                        {diagram.description && (
+                          <p className="body mt-2 max-w-2xl">
+                            {diagram.description}
+                          </p>
+                        )}
+
+                        <figure className="mt-5">
+                          <div className="relative aspect-video w-full overflow-hidden border border-foreground/25 bg-surface p-3 sm:p-6">
+                            <Image
+                              src={diagram.image}
+                              alt={diagram.imageAlt || diagram.title}
+                              fill
+                              sizes="(max-width: 1024px) 100vw, 66vw"
+                              className="object-contain"
+                              unoptimized
+                            />
+                          </div>
+
+                          <figcaption className="mt-3 text-right font-serif text-[11px] italic text-muted sm:text-xs">
+                            Fig. — {diagram.title}
+                          </figcaption>
+                        </figure>
+                      </div>
+                    ))}
+                  </section>
+                ) : null}
               </div>
             </div>
 
-            <div className="relative border-y-2 border-burgundy/40 bg-surface/60 p-6 sm:p-8">
-              <span className="font-serif text-3xl text-burgundy/60">“</span>
-              <p className="font-serif text-lg font-medium italic text-foreground sm:text-xl">
-                Thoughtful digital interfaces are not merely styled code; they are disciplined systems built for clarity, speed, and lasting maintainability.
-              </p>
-              <p className="mt-3 text-right text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy">
-                — ENGINEERING OBSERVATION NOTE
-              </p>
-            </div>
+            {detail.quote && (
+              <div className="relative border-y-2 border-burgundy/40 bg-surface/60 p-6 sm:p-8">
+                <span className="font-serif text-3xl text-burgundy/60">“</span>
+                <p className="font-serif text-lg font-medium italic text-foreground sm:text-xl">
+                  {detail.quote.text}
+                </p>
+                <p className="mt-3 text-right text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy">
+                  — {detail.quote.attribution}
+                </p>
+              </div>
+            )}
+
+            {detail.responsibilities && detail.responsibilities.length > 0 && (
+              <div>
+                <div className="flex items-center gap-3 border-b border-foreground/20 pb-3">
+                  <span className="h-2 w-2 bg-burgundy" />
+                  <h2 className="meta text-burgundy">
+                    SCOPE OF RESPONSIBILITIES
+                  </h2>
+                </div>
+
+                <ul className="mt-6 space-y-4">
+                  {detail.responsibilities.map((item, index) => (
+                    <li key={index} className="body flex items-start gap-3">
+                      <span className="shrink-0 font-bold text-burgundy">
+                        ―
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {detail.challenges && detail.challenges.length > 0 && (
+              <div>
+                <div className="flex items-center gap-3 border-b border-foreground/20 pb-3">
+                  <span className="h-2 w-2 bg-burgundy" />
+                  <h2 className="meta text-burgundy">TECHNICAL CHALLENGES</h2>
+                </div>
+
+                <ul className="mt-6 space-y-4">
+                  {detail.challenges.map((challenge, index) => (
+                    <li key={index} className="body flex items-start gap-3">
+                      <span className="shrink-0 font-bold text-burgundy">
+                        ―
+                      </span>
+                      <span>{challenge}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div>
               <div className="flex items-center gap-3 border-b border-foreground/20 pb-3">
@@ -202,72 +282,116 @@ export default async function ProjectDetailPage({
               </div>
 
               <ul className="mt-6 space-y-4">
-                {project.highlights && project.highlights.length > 0 ? (
-                  project.highlights.map((highlight, index) => (
-                    <li key={index} className="body flex items-start gap-3">
-                      <span className="shrink-0 font-bold text-burgundy">―</span>
-                      <span>{highlight}</span>
-                    </li>
-                  ))
-                ) : (
-                  [
-                    "Engineered reusable interface components conforming strictly to high contrast accessibility guidelines.",
-                    "Improved runtime performance and reduced render latency across data-intensive table views.",
-                    "Implemented end-to-end type safety and deterministic data-fetching caching policies."
-                  ].map((highlight, index) => (
-                    <li key={index} className="body flex items-start gap-3">
-                      <span className="shrink-0 font-bold text-burgundy">―</span>
-                      <span>{highlight}</span>
-                    </li>
-                  ))
-                )}
+                {detail.highlights.map((highlight, index) => (
+                  <li key={index} className="body flex items-start gap-3">
+                    <span className="shrink-0 font-bold text-burgundy">―</span>
+                    <span>{highlight}</span>
+                  </li>
+                ))}
               </ul>
             </div>
+
+            {detail.outcomes && detail.outcomes.length > 0 && (
+              <div>
+                <div className="flex items-center gap-3 border-b border-foreground/20 pb-3">
+                  <span className="h-2 w-2 bg-burgundy" />
+                  <h2 className="meta text-burgundy">PROJECT OUTCOMES</h2>
+                </div>
+
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {detail.outcomes.map((outcome, index) => (
+                    <div
+                      key={index}
+                      className="border border-foreground/20 bg-surface p-5"
+                    >
+                      <p className="font-serif text-2xl font-bold text-burgundy">
+                        {outcome.value}
+                      </p>
+                      <h3 className="meta mt-2 text-foreground">
+                        {outcome.label}
+                      </h3>
+                      {outcome.description && (
+                        <p className="body mt-2 text-xs">
+                          {outcome.description}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {detail.gallery && detail.gallery.length > 0 && (
+              <div>
+                <div className="flex items-center gap-3 border-b border-foreground/20 pb-3">
+                  <span className="h-2 w-2 bg-burgundy" />
+                  <h2 className="meta text-burgundy">PROJECT GALLERY</h2>
+                </div>
+
+                <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  {detail.gallery.map((item, index) => (
+                    <figure key={index}>
+                      <div className="relative aspect-video overflow-hidden border border-foreground/25 bg-surface">
+                        <Image
+                          src={item.image}
+                          alt={item.alt}
+                          fill
+                          sizes="(max-width: 640px) 100vw, 50vw"
+                          className="object-cover"
+                          unoptimized
+                        />
+                      </div>
+                      {item.caption && (
+                        <figcaption className="mt-2 font-serif text-xs italic text-muted">
+                          {item.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <aside className="space-y-8 lg:col-span-4 lg:border-l lg:border-foreground/15 lg:pl-8">
             <div className="border border-foreground/30 bg-surface p-6 shadow-xs">
               <div className="mb-4 border-b border-foreground/20 pb-2">
-                <h3 className="meta text-burgundy">
-                  SPECIFICATION DOSSIER
-                </h3>
+                <h3 className="meta text-burgundy">SPECIFICATION DOSSIER</h3>
               </div>
 
               <dl className="space-y-4">
                 <div>
                   <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
-                    Deployment
+                    Project Status
                   </dt>
                   <dd className="mt-1 font-serif text-sm font-semibold text-foreground">
-                    {project.status} Environment
+                    {statusLabel}
                   </dd>
                 </div>
 
                 <div>
                   <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
-                    Engineering Scope
+                    Engineering Role
                   </dt>
                   <dd className="mt-1 font-serif text-sm font-semibold text-foreground">
-                    Frontend Architecture, REST API, UI Ergonomics
+                    {roleLabel}
                   </dd>
                 </div>
 
                 <div>
                   <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
-                    Verification
+                    Project Information
                   </dt>
                   <dd className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-foreground">
                     <FiCheckCircle className="h-3.5 w-3.5 text-burgundy" />
-                    <span>Peer-reviewed & Tested</span>
+                    <span>See project overview and highlights</span>
                   </dd>
                 </div>
               </dl>
             </div>
 
             <div>
-              <h3 className="meta mb-3 text-foreground">
-                TECHNOLOGY ARSENAL
-              </h3>
+              <h3 className="meta mb-3 text-foreground">TECHNOLOGY ARSENAL</h3>
 
               <div className="flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
@@ -281,12 +405,31 @@ export default async function ProjectDetailPage({
               </div>
             </div>
 
+            {detail.links && detail.links.length > 0 && (
+              <div className="border-t border-foreground/20 pt-6">
+                <h3 className="meta mb-3 text-burgundy">PROJECT LINKS</h3>
+
+                <div className="flex flex-col gap-2.5">
+                  {detail.links.map((link) => (
+                    <Link
+                      key={`${link.type}-${link.url}`}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary w-full text-center"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="border-t border-foreground/20 pt-6">
-              <h3 className="meta mb-2 text-burgundy">
-                NEXT STEPS
-              </h3>
+              <h3 className="meta mb-2 text-burgundy">NEXT STEPS</h3>
               <p className="body text-xs">
-                Interested in discussing this implementation or exploring collaboration opportunities?
+                Interested in discussing this implementation or exploring
+                collaboration opportunities?
               </p>
 
               <div className="mt-4 flex flex-col gap-2.5">

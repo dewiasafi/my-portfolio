@@ -2,6 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import Crosshair from "../components/crossHair";
 import { getProjects } from "@/lib/portfolio-data";
+import {
+  PROJECT_CATEGORY_CONFIG,
+  PROJECT_STATUS_CONFIG,
+} from "@/types/portfolio";
 
 export default function Project() {
   const projects = getProjects();
@@ -21,7 +25,7 @@ export default function Project() {
         </div>
 
         <span className="section-index">
-           WORK
+          WORK
         </span>
       </div>
 
@@ -34,7 +38,7 @@ export default function Project() {
 
         <div className="relative md:border-l md:border-foreground/15 md:pl-7 lg:pl-10 xl:pl-12">
           <p className="body max-w-xl">
-            A glimpse into my work, from enterprise applications to personal experiments and academic projects.
+            A curated collection of my work, spanning enterprise applications, independent projects, and technical explorations.
           </p>
         </div>
       </div>
@@ -70,12 +74,14 @@ export default function Project() {
             <div className="mt-5">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/20 pb-3">
                 <p className="meta text-burgundy">
-                  {project.category}
+                  {PROJECT_CATEGORY_CONFIG[project.category].label}
                 </p>
 
-                <span className="badge-editorial border-foreground/25 text-muted">
-                  {project.status}
-                </span>
+                {project.status && (
+                  <span className="badge-editorial border-foreground/25 text-muted">
+                    {PROJECT_STATUS_CONFIG[project.status].label}
+                  </span>
+                )}
               </div>
 
               <h3 className="heading-3 mt-4">

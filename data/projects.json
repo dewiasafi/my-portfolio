@@ -1,93 +1,248 @@
 {
   "projects": [
     {
-      "id": "enterprise-microfrontend",
-      "slug": "enterprise-microfrontend-application",
-      "number": "01",
-      "category": "Professional Project",
-      "status": "Production",
-      "role": "Frontend Developer",
-      "period": "2024 — Present",
-      "title": "Enterprise Microfrontend Application",
-      "description": "Enterprise-scale application with complex business workflows, REST API integrations, and modular frontend architecture.",
-      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=85",
-      "imageAlt": "Analytics dashboard interface",
+      "id": "project-001",
+      "slug": "cross-mfe-menu-content-integration",
+      "category": "enterprise-applications",
+      "status": "production",
+      "title": "Cross-MFE Menu Content Integration",
+      "description": "A nested microfrontend integration that lets one microfrontend display existing content from another through its own menu, without iframes or duplicated code.",
+      "image": "/assets/images/cover-project-001.svg",
+      "imageAlt": "Nested boxes representing a parent application containing MFE A, which contains MFE B",
       "technologies": [
-        "React.js",
-        "TypeScript",
-        "Redux",
+        "React",
+        "JavaScript",
         "Microfrontend",
         "REST API"
       ],
-      "link": "#contact",
-      "featured": true,
-      "overview": [
-        "Developed and maintained enterprise-scale microfrontend modules designed to serve thousands of concurrent internal enterprise users with high reliability and strict SLA constraints.",
-        "Engineered reusable components, resolved production bottlenecks, and led frontend performance tuning that reduced initial bundle size by 22% through rigorous tree-shaking, code-splitting, and dependency auditing."
-      ],
-      "highlights": [
-        "Reduced initial JavaScript payload from ~9 MB to 7 MB (-22%) via code-splitting and dynamic chunk loading.",
-        "Conducted root-cause performance analysis using Dynatrace to troubleshoot telemetry bottlenecks.",
-        "Integrated microfrontend state isolation using Redux and TanStack Query to ensure module decoupling."
-      ]
+      "detail": {
+        "role": "Frontend Developer",
+        "period": "2024 — 2026",
+        "overview": [
+          "Implemented a nested microfrontend integration so MFE A can display an existing page from MFE B through one of its menu items. Rather than embedding the whole application in an iframe or duplicating components, this approach lets MFE A act as a container that loads and renders only the required content from MFE B.",
+          "The integration follows a Parent → MFE A → MFE B structure. The Parent application manages the main layout, while MFE A loads the selected content from MFE B inside its own content area."
+        ],
+        "responsibilities": [
+          "Implemented nested microfrontend loading from MFE A to MFE B.",
+          "Configured an internal child-menu list in MFE A to identify the target microfrontend host.",
+          "Reused the existing microfrontend loader from the Parent application.",
+          "Implemented manifest retrieval and dynamic JavaScript and CSS asset loading for MFE B.",
+          "Integrated route resolution to render the requested content from MFE B inside MFE A.",
+          "Added a route configuration in MFE B pointing to its existing component using the original pathname."
+        ],
+        "challenges": [
+          "MFE A needed to show only the content of MFE B, without duplicating the Parent application's header, sidebar, and footer.",
+          "An iframe would embed the entire page rather than only the required content.",
+          "Copying components from MFE B into MFE A would create duplicated code that must be maintained separately whenever the original changes.",
+          "The solution had to work with the existing microfrontend loading and rendering mechanism."
+        ],
+        "highlights": [
+          "Implemented a nested structure: Parent → MFE A → MFE B.",
+          "Reused the Parent application's existing loader instead of building a separate loading mechanism.",
+          "Loaded MFE B dynamically using its asset manifest and remote JavaScript and CSS files.",
+          "Rendered MFE B's existing component inside MFE A without duplicating its implementation.",
+          "Used the original pathname to resolve the requested route in MFE B."
+        ],
+        "outcomes": [
+          {
+            "label": "Nested Integration",
+            "value": "3 Layers",
+            "description": "Established a Parent → MFE A → MFE B integration structure."
+          },
+          {
+            "label": "Content Reuse",
+            "value": "No Duplication",
+            "description": "Rendered existing MFE B components inside MFE A without duplicating their implementation."
+          },
+          {
+            "label": "Dynamic Loading",
+            "value": "Manifest-Based",
+            "description": "Loaded remote JavaScript and CSS assets using the microfrontend manifest."
+          }
+        ],
+        "quote": null,
+        "gallery": [],
+        "links": [],
+        "diagrams": [
+          {
+            "id": "cross-mfe-architecture",
+            "title": "Nested Microfrontend Integration",
+            "description": "The Parent application loads MFE A, and MFE A dynamically loads the required content from MFE B. MFE B is rendered inside MFE A's content area while the Parent continues to manage the overall layout.",
+            "image": "/assets/images/architecture-project-001.svg",
+            "imageAlt": "Diagram of a parent application containing MFE A, which in turn contains MFE B.",
+            "highlights": [
+              "The Parent application manages authentication, main routing, and the shared layout.",
+              "MFE A acts as a container for nested microfrontend content.",
+              "MFE A resolves MFE B using its configured host and loads its manifest.",
+              "MFE B exposes its existing route and component for rendering inside MFE A.",
+              "Existing functionality is reused without duplicated components or an iframe."
+            ]
+          }
+        ]
+      }
     },
     {
-      "id": "momentum",
-      "slug": "momentum",
-      "number": "02",
-      "category": "Personal Project",
-      "status": "In Progress",
-      "role": "Creator & Fullstack Engineer",
-      "period": "2025 — 2026",
-      "title": "Momentum",
-      "description": "A personal web application currently under development, exploring product design, frontend architecture, and user experience.",
-      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=85",
-      "imageAlt": "Productivity dashboard interface",
+      "id": "project-002",
+      "slug": "frontend-bundle-size-optimization",
+      "category": "enterprise-applications",
+      "status": "production",
+      "title": "Frontend Bundle Size Optimization",
+      "description": "Reduced the initial JavaScript download of the Parent microfrontend application through dependency cleanup and lazy loading.",
+      "image": "/assets/images/cover-project-002.svg",
+      "imageAlt": "Bar chart illustration showing JavaScript bundle size shrinking",
       "technologies": [
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS"
+        "React",
+        "React.lazy",
+        "Suspense",
+        "Webpack Bundle Analyzer",
+        "Chrome DevTools",
+        "Ant Design 3",
+        "Microfrontend"
       ],
-      "link": "#contact",
-      "featured": true,
-      "overview": [
-        "Momentum is an experimental web application designed to explore minimal editorial workflows, keyboard-driven navigation, and high-performance frontend state transitions.",
-        "Crafted with Next.js App Router, TypeScript, and Tailwind CSS, focusing on micro-interactions, responsive design ergonomics, and instant local-first state persistence."
-      ],
-      "highlights": [
-        "Architected with Next.js App Router utilizing Server Components and Partial Prerendering.",
-        "Implemented custom design system tokens for high-contrast accessibility and tactile interaction.",
-        "Optimized for sub-second page transitions and seamless cross-device synchronization."
-      ]
+      "detail": {
+        "role": "Frontend Developer",
+        "period": null,
+        "overview": [
+          "The optimization targeted the Parent microfrontend application, which hosts all other MFEs. The work started after users complained that the application took too long to load on first open.",
+          "The investigation began by checking the size of the JavaScript files downloaded during initial load in the Network tab of Chrome DevTools. Webpack Bundle Analyzer was then used to inspect the largest bundles and identify which libraries contributed the most.",
+          "The investigation found legacy dependencies left over from the transition to a microfrontend architecture, as well as several pre-login components that still used static imports instead of lazy loading.",
+          "Routes between menus after login already used lazy loading, so the changes focused on the pre-login area where it was missing."
+        ],
+        "responsibilities": [
+          "Analyzed user complaints about slow initial loading.",
+          "Measured all JavaScript files downloaded on initial load using the Network tab in Chrome DevTools.",
+          "Used Webpack Bundle Analyzer to inspect the structure and contents of the largest bundles.",
+          "Identified large dependencies, libraries with overlapping functionality, and unused dependencies that were still being loaded.",
+          "Audited dependencies by tracing where each library was used and evaluating whether it was still needed.",
+          "Removed Material UI, which was used only for its Grid and Icon components, because Ant Design 3 already provided both.",
+          "Removed the unused Firebase Auth initialization without removing other Firebase features.",
+          "Identified pre-login components still using static imports.",
+          "Applied React.lazy() and Suspense to components that were not yet lazy loaded.",
+          "Verified that the application still worked after the changes, and handled the investigation, technical decisions, implementation, and validation independently."
+        ],
+        "challenges": [
+          "The initial bundle was large and users reported slow first loads.",
+          "Some legacy dependencies remained after the move to microfrontends and had to be checked to see whether they were still used or just leftovers from migrated menus.",
+          "Some libraries overlapped in function, so removal could not be decided by size alone; actual usage and available replacements had to be considered.",
+          "Material UI appeared lighter than Ant Design 3 at the time, but Ant Design 3 was already used by most components. Replacing Ant Design 3 would have required a much larger migration and risked disrupting business processes, so Material UI was removed instead.",
+          "Lazy loading was only partially applied: post-login routes had it, but several pre-login components still used static imports."
+        ],
+        "highlights": [
+          "Combined dependency cleanup and code splitting to reduce initial load size.",
+          "Removed Material UI by using Grid and Icon components from Ant Design 3, which the application already used.",
+          "Removed the Firebase Auth initialization without affecting other Firebase features.",
+          "Applied React.lazy() and Suspense to pre-login components: verification, activation, reset, the manual login tab, and the Google login tab.",
+          "Reduced the total JavaScript downloaded before login from about 9 MB to about 7 MB.",
+          "Reduced the largest JavaScript chunk from 5.2 MB to 2.88 MB.",
+          "System Analyst testing found no bugs and the application worked as before.",
+          "The change passed further testing and was released to production, where the application has continued to run normally."
+        ],
+        "outcomes": [
+          {
+            "label": "Initial JavaScript Download",
+            "value": "9 MB → 7 MB",
+            "description": "Total JavaScript downloaded when the application is first opened before login, measured in the Network tab of Chrome DevTools. A reduction of about 2 MB, or roughly 22%."
+          },
+          {
+            "label": "Largest JavaScript Chunk",
+            "value": "5.2 MB → 2.88 MB",
+            "description": "The largest chunk shrank by about 2.32 MB (44.6%) in a before-and-after comparison."
+          },
+          {
+            "label": "Functional Validation",
+            "value": "No Bugs Found",
+            "description": "System Analyst testing found no bugs after implementation."
+          },
+          {
+            "label": "Production Status",
+            "value": "Released",
+            "description": "Released to production. The Parent MFE continues to host the other MFEs and has run normally so far."
+          }
+        ],
+        "quote": null,
+        "gallery": [],
+        "links": []
+      }
     },
     {
-      "id": "instrumentation-visualization",
-      "slug": "instrumentation-data-visualization",
-      "number": "03",
-      "category": "Academic Project",
-      "status": "Academic",
-      "role": "Instrumentation Researcher",
-      "period": "2024",
-      "title": "Instrumentation & Data Visualization",
-      "description": "An academic project inspired by instrumentation engineering, with a focus on measurement systems and data representation.",
-      "image": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&q=85",
-      "imageAlt": "Real-time instrumentation telemetry and data visualization charts interface",
+      "id": "project-003",
+      "slug": "excel-export-performance-improvement",
+      "category": "enterprise-applications",
+      "status": "production",
+      "title": "Excel Export Performance Improvement",
+      "description": "Improved an existing production Excel export to handle large datasets more reliably through paginated downloads, a date range limit, and targeted retry handling.",
+      "image": "/assets/images/cover-project-003.svg",
+      "imageAlt": "Illustration of an export split into multiple pages",
       "technologies": [
-        "Instrumentation",
-        "Data Analysis",
-        "Measurement Systems"
+        "React",
+        "JavaScript",
+        "Ant Design",
+        "Axios",
+        "REST API"
       ],
-      "link": "#contact",
-      "featured": false,
-      "overview": [
-        "An engineering-focused project developed during academic research in instrumentation systems, dedicated to recording, parsing, and rendering physical sensor measurement streams into real-time visual charts.",
-        "Explored the intersection between physical signal processing and interactive digital visual telemetry interfaces."
-      ],
-      "highlights": [
-        "Rendered high-frequency sensor telemetry data into real-time interactive analytical graphs.",
-        "Calibrated measurement error tolerances and automated data validation pipelines.",
-        "Synthesized hardware telemetry principles with responsive web-based dashboards."
-      ]
+      "detail": {
+        "role": "Frontend Developer",
+        "period": null,
+        "overview": [
+          "Improved an existing Excel export feature in a production enterprise application after Out of Memory (OOM) errors were identified during large exports.",
+          "The original implementation used a single API request to export all records, which could fail when processing large volumes of data.",
+          "Worked with backend developers to improve the export workflow by introducing paginated download requests and frontend safeguards."
+        ],
+        "responsibilities": [
+          "Investigated the existing frontend code that calls the export endpoint after Dynatrace identified the OOM errors.",
+          "Reviewed the date filtering behavior and found that users could export data with no date range or an unrestricted one.",
+          "Agreed with backend developers on a maximum date range of 30 days.",
+          "Discussed and defined the response structure of the pagination endpoint, which returns an array of page numbers.",
+          "Modified the existing React class component to fetch available pages before starting individual Excel downloads.",
+          "Integrated Axios requests to download each page separately using the selected date range and page number.",
+          "Used Promise.allSettled() to track successful and failed page downloads independently.",
+          "Implemented one automatic retry for failed pages and a manual retry through a confirmation modal.",
+          "Added loading and disabled states to prevent duplicate export actions during the download."
+        ],
+        "challenges": [
+          "The original single-request export increased the risk of server OOM errors on large datasets.",
+          "The date filter was optional and had no maximum range, so users could request excessively large datasets.",
+          "Individual page downloads could fail because of network or server issues.",
+          "Failed downloads had to be handled without making users re-download pages that had already succeeded."
+        ],
+        "highlights": [
+          "Replaced the single-request export with paginated API requests, downloading each page as a separate Excel file.",
+          "Introduced a 30-day maximum date range to control the volume of data requested.",
+          "Used Promise.allSettled() to identify failed requests while keeping successfully downloaded files.",
+          "Implemented one automatic retry for failed pages, followed by a manual retry option for persistent failures.",
+          "Improved the export workflow and error handling while keeping the existing production component."
+        ],
+        "outcomes": [
+          {
+            "label": "Paginated Export",
+            "value": "Page-Based",
+            "description": "Replaced one large export request with a separate request per page, producing individual Excel files."
+          },
+          {
+            "label": "Date Range Restriction",
+            "value": "30 Days",
+            "description": "Limited the maximum export range to help prevent excessively large requests."
+          },
+          {
+            "label": "Automatic Retry",
+            "value": "1x",
+            "description": "Automatically retried failed page downloads once before offering a manual retry."
+          },
+          {
+            "label": "Partial Failure Handling",
+            "value": "Per Page",
+            "description": "Kept successfully downloaded files and retried only the pages that failed."
+          },
+          {
+            "label": "Export Interaction",
+            "value": "Loading State",
+            "description": "Prevented duplicate export actions while a download was running."
+          }
+        ],
+        "quote": null,
+        "gallery": [],
+        "links": []
+      }
     }
   ]
 }

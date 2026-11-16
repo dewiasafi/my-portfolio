@@ -14,62 +14,34 @@ import type {
   SkillsData,
 } from "@/types/portfolio";
 
-/**
- * Returns personal profile and about information.
- */
+const projectsData = projectsJson as unknown as ProjectsData;
+
 export function getProfile(): Profile {
   return profileJson as Profile;
 }
 
-/**
- * Returns all portfolio projects.
- */
-export function getProjects(): Project[] {
-  return (projectsJson as ProjectsData).projects;
-}
-
-/**
- * Returns featured portfolio projects.
- */
-export function getFeaturedProjects(): Project[] {
-  return (projectsJson as ProjectsData).projects.filter(
-    (project) => project.featured === true
-  );
-}
-
-/**
- * Returns a single project by its unique slug.
- */
-export function getProjectBySlug(slug: string): Project | undefined {
-  return (projectsJson as ProjectsData).projects.find(
-    (project) => project.slug === slug
-  );
-}
-
-/**
- * Returns experience milestones, current role, and tech stack details.
- */
 export function getExperiences(): ExperienceData {
   return experienceJson as ExperienceData;
 }
 
-/**
- * Returns technical tools, technologies, and engineering capabilities.
- */
+export function getProjects(): Project[] {
+  return projectsData.projects;
+}
+
+export function getProjectBySlug(
+  slug: string
+): Project | undefined {
+  return getProjects().find((project) => project.slug === slug);
+}
+
 export function getSkills(): SkillsData {
   return skillsJson as SkillsData;
 }
 
-/**
- * Returns navigation links, marquee keywords, and header CTA.
- */
 export function getNavigation(): NavigationData {
   return navigationJson as NavigationData;
 }
 
-/**
- * Returns contact social links.
- */
 export function getContact(): ContactData {
   return contactJson as ContactData;
 }
