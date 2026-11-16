@@ -76,7 +76,7 @@ export default function Header() {
           href={navigation.cta.href}
           className="header-nav connect-highlight"
         >
-          Let's Connect
+          Let&apos;s Connect
         </a>
       </nav>
 

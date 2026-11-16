@@ -8,10 +8,8 @@ const highlights = [
   { label: "Interest", value: "Web performance" },
 ];
 
-export default function About() {
-  const profile = getProfile();
-
-  const HighlightsGrid = () => (
+function HighlightsGrid() {
+  return (
     <div className="border-y border-foreground/50">
       <div className="grid grid-cols-1 sm:grid-cols-3">
         {highlights.map((item, index) => (
@@ -43,6 +41,10 @@ export default function About() {
       </div>
     </div>
   );
+}
+
+export default function About() {
+  const profile = getProfile();
 
   return (
     <section

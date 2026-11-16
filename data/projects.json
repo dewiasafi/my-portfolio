@@ -17,7 +17,6 @@
       ],
       "detail": {
         "role": "Frontend Developer",
-        "period": "2024 — 2026",
         "overview": [
           "Implemented a nested microfrontend integration so MFE A can display an existing page from MFE B through one of its menu items. Rather than embedding the whole application in an iframe or duplicating components, this approach lets MFE A act as a container that loads and renders only the required content from MFE B.",
           "The integration follows a Parent → MFE A → MFE B structure. The Parent application manages the main layout, while MFE A loads the selected content from MFE B inside its own content area."

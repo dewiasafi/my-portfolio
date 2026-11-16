@@ -39,7 +39,6 @@ export default async function ProjectDetailPage({
     : "Not specified";
 
   const roleLabel = detail.role || "Frontend Developer";
-  const periodLabel = detail.period || "Not specified";
 
   return (
     <main className="container-editorial min-h-screen bg-background text-foreground">

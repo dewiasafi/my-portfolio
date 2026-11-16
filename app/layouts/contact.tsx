@@ -152,7 +152,7 @@ export default function Contact() {
             </h2>
 
             <p className="body mt-6 max-w-lg text-foreground/85">
-              I'm always open to meaningful conversations about frontend development, 
+              I&apos;m always open to meaningful conversations about frontend development, 
               engineering challenges, and new opportunities to build impactful digital experiences.
             </p>
           </div>

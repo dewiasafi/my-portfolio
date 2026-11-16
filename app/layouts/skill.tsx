@@ -4,8 +4,11 @@ import Sparkle from "../components/sparkle";
 import TornPaperEdge from "../components/tornPaperEdge";
 import { getSkills } from "@/lib/portfolio-data";
 
-export default function Skills() {
+export default async function Skills() {
+  "use cache";
+
   const { techStack, capabilityGroups } = getSkills();
+  const currentYear = new Date().getFullYear();
 
   return (
     <section
@@ -73,7 +76,7 @@ export default function Skills() {
               </h3>
 
               <span className="meta text-muted">
-                VER. 2026
+                VER. {currentYear}
               </span>
             </div>
 
