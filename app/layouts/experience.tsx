@@ -121,11 +121,7 @@ export default function Experience() {
             {earlyExperience.period}
           </p>
 
-          <h3 className="heading-3 mt-2">
-            {earlyExperience.title}
-          </h3>
-
-          <p className="mt-1 text-sm font-medium text-burgundy">
+          <p className="mt-2 text-sm font-semibold text-foreground/80">
             {earlyExperience.company}
           </p>
         </div>

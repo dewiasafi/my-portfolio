@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#f8f6f2" />
+  <rect x="3" y="3" width="58" height="58" fill="none" stroke="#29212b" stroke-width="2" />
+  <circle cx="32" cy="32" r="20" fill="#873f52" />
+  <circle cx="32" cy="32" r="20" fill="none" stroke="#f7d85b" stroke-width="1.5" transform="rotate(-24 32 32)" stroke-dasharray="90 36" />
+  <text x="32" y="41" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="27" fill="#f8f6f2">D</text>
+</svg>

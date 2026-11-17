@@ -31,7 +31,7 @@ function HighlightsGrid() {
               </span>
             </div>
 
-            <p className="highlight-value mt-2 warp-break-words transition-colors duration-300 group-hover:text-burgundy sm:mt-3">
+            <p className="highlight-value mt-2 break-words transition-colors duration-300 group-hover:text-burgundy sm:mt-3">
               {item.value}
             </p>
 

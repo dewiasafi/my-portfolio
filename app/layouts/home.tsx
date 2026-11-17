@@ -11,7 +11,7 @@ export default function Home() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="container-editorial relative pb-16 pt-6 sm:pb-20 sm:pt-8"
+      className="container-editorial relative overflow-x-clip pb-16 pt-6 sm:pb-20 sm:pt-8"
     >
       <div
         aria-hidden="true"

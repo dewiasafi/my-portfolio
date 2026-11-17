@@ -31,7 +31,7 @@ const initialFormData: ContactFormData = {
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   linkedin: FaLinkedinIn,
   github: FaGithub,
-  readcv: HiOutlineDocumentText,
+  resume: HiOutlineDocumentText,
 };
 
 export default function Contact() {
@@ -60,6 +60,16 @@ export default function Contact() {
     setErrorMessage("");
     setSubmitted(false);
 
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+
+    if (!accessKey) {
+      setErrorMessage(
+        "The contact form is not configured yet. Please reach out through LinkedIn or GitHub instead.",
+      );
+      setIsSending(false);
+      return;
+    }
+
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -68,7 +78,7 @@ export default function Contact() {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
+          access_key: accessKey,
           name: formData.name.trim(),
           email: formData.email.trim(),
           subject: `[Portfolio Message] ${formData.subject.trim()}`,
@@ -107,7 +117,7 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="container-editorial section-padding relative flex min-h-screen flex-col justify-center text-foreground"
+      className="container-editorial section-padding relative overflow-hidden flex min-h-screen flex-col justify-center text-foreground"
     >
       {submitted && (
         <div
@@ -223,7 +233,7 @@ export default function Contact() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+            <form onSubmit={handleSubmit} aria-busy={isSending} className="mt-8 space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
                   <label htmlFor="name" className="label-form">
@@ -235,6 +245,7 @@ export default function Contact() {
                     type="text"
                     name="name"
                     required
+                    maxLength={80}
                     autoComplete="name"
                     placeholder="John Doe"
                     value={formData.name}
@@ -253,6 +264,7 @@ export default function Contact() {
                     type="email"
                     name="email"
                     required
+                    maxLength={254}
                     autoComplete="email"
                     placeholder="john@example.com"
                     value={formData.email}
@@ -272,6 +284,7 @@ export default function Contact() {
                   type="text"
                   name="subject"
                   required
+                  maxLength={150}
                   placeholder="Web Application / Frontend Architecture / Inquiry"
                   value={formData.subject}
                   onChange={handleChange}
@@ -289,6 +302,7 @@ export default function Contact() {
                   name="message"
                   rows={4}
                   required
+                  maxLength={5000}
                   placeholder="Write your project ideas, questions, or message here..."
                   value={formData.message}
                   onChange={handleChange}

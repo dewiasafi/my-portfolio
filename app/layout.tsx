@@ -1,12 +1,28 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { getProfile } from "@/lib/portfolio-data";
+import { getSiteUrl } from "@/lib/site";
+
+const OG_IMAGE = {
+  url: "/assets/images/og-image.png",
+  width: 1200,
+  height: 630,
+};
 
 export function generateMetadata(): Metadata {
   const profile = getProfile();
+  const title = `${profile.name} — ${profile.role}`;
+
   return {
-    title: `${profile.name} — ${profile.role}`,
+    metadataBase: getSiteUrl(),
+    title: {
+      default: title,
+      template: `%s — ${profile.name}`,
+    },
     description: profile.description,
+    applicationName: `${profile.name} Portfolio`,
+    authors: [{ name: profile.name }],
+    creator: profile.name,
     keywords: [
       "Frontend Developer",
       "React",
@@ -16,12 +32,28 @@ export function generateMetadata(): Metadata {
       "Portfolio",
       profile.name,
     ],
-    authors: [{ name: profile.name }],
+    alternates: {
+      canonical: "/",
+    },
     openGraph: {
-      title: `${profile.name} — ${profile.role}`,
-      description: profile.description,
       type: "website",
       locale: "en_US",
+      url: "/",
+      siteName: `${profile.name} — Portfolio`,
+      title,
+      description: profile.description,
+      images: [
+        {
+          ...OG_IMAGE,
+          alt: `${profile.name} — ${profile.role}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: profile.description,
+      images: [OG_IMAGE.url],
     },
   };
 }

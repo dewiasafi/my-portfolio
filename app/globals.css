@@ -55,6 +55,7 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
+  overflow-x: clip;
   background: var(--color-background);
   color: var(--color-foreground);
   font-family: Arial, Helvetica, sans-serif;
@@ -319,7 +320,7 @@ svg {
 /* Header Navigation Link */
 .header-nav {
   @apply relative inline-block whitespace-nowrap rounded-sm;
-  @apply px-1.5 py-1.5 text-center;
+  @apply px-1.5 py-2.5 text-center;
   @apply text-[9px] font-bold uppercase tracking-[0.08em];
   @apply text-foreground/65 transition-all duration-200;
   @apply active:scale-95 sm:px-2 sm:text-[10px];

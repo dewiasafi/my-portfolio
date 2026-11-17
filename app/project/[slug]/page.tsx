@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { FiArrowLeft, FiCheckCircle } from "react-icons/fi";
+import { FiArrowLeft } from "react-icons/fi";
 import Crosshair from "@/app/components/crossHair";
 import Footer from "@/app/layouts/footer";
 import { getProjectBySlug, getProjects } from "@/lib/portfolio-data";
@@ -9,6 +11,10 @@ import {
   PROJECT_CATEGORY_CONFIG,
   PROJECT_STATUS_CONFIG,
 } from "@/types/portfolio";
+
+type PageProps = {
+  params: Promise<{ slug: string }>;
+};
 
 export function generateStaticParams() {
   const projects = getProjects();
@@ -18,11 +24,71 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function ProjectDetailPage({
+export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+}: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+
+  if (!project) {
+    return {
+      title: "Project not found",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  return {
+    title: project.title,
+    description: project.description,
+    alternates: {
+      canonical: `/project/${project.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      url: `/project/${project.slug}`,
+      title: project.title,
+      description: project.description,
+      images: [
+        {
+          url: "/assets/images/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: `${project.title} — case study`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.description,
+      images: ["/assets/images/og-image.png"],
+    },
+  };
+}
+
+/**
+ * Page wrapper: does NOT await params, so Next can prerender the shell
+ * instantly and stream the content inside <Suspense>.
+ */
+export default function ProjectDetailPage({ params }: PageProps) {
+  return (
+    <Suspense
+      fallback={
+        <main
+          className="container-editorial min-h-screen bg-background"
+          aria-busy="true"
+        />
+      }
+    >
+      <ProjectDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProjectDetailContent({ params }: PageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
@@ -46,7 +112,7 @@ export default async function ProjectDetailPage({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/20 pb-3">
           <Link
             href="/#work"
-            className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy transition-transform hover:-translate-x-1 sm:text-xs"
+            className="inline-flex min-h-6 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-burgundy transition-transform hover:-translate-x-1 sm:text-xs"
           >
             <FiArrowLeft className="h-3.5 w-3.5" />
             <span>Return to Portfolio</span>
@@ -173,6 +239,7 @@ export default async function ProjectDetailPage({
                     {paragraph}
                   </p>
                 ))}
+
                 {/* System Architecture */}
                 {detail.diagrams?.length ? (
                   <section className="space-y-6">
@@ -376,16 +443,6 @@ export default async function ProjectDetailPage({
                     {roleLabel}
                   </dd>
                 </div>
-
-                <div>
-                  <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
-                    Project Information
-                  </dt>
-                  <dd className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-foreground">
-                    <FiCheckCircle className="h-3.5 w-3.5 text-burgundy" />
-                    <span>See project overview and highlights</span>
-                  </dd>
-                </div>
               </dl>
             </div>
 
@@ -410,7 +467,7 @@ export default async function ProjectDetailPage({
 
                 <div className="flex flex-col gap-2.5">
                   {detail.links.map((link) => (
-                    <Link
+                    <a
                       key={`${link.type}-${link.url}`}
                       href={link.url}
                       target="_blank"
@@ -418,7 +475,7 @@ export default async function ProjectDetailPage({
                       className="btn-secondary w-full text-center"
                     >
                       {link.label}
-                    </Link>
+                    </a>
                   ))}
                 </div>
               </div>

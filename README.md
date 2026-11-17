@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dewi Ayu Safitri — Portfolio
 
-## Getting Started
+An editorial-style portfolio for a frontend developer, built with Next.js,
+TypeScript, and Tailwind CSS. The site presents selected enterprise case
+studies, an experience timeline, a technical toolkit, and a contact form.
 
-First, run the development server:
+## Tech stack
+
+- **Framework:** Next.js 16 (App Router, React 19)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4 (PostCSS)
+- **Icons:** React Icons
+- **Contact form:** Web3Forms
+- **Deployment:** Vercel-ready
+
+## Getting started
+
+Requirements: **Node.js 20.9 or newer**.
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The dev server runs at [http://localhost:3005](http://localhost:3005).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Required | Description |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical URL used for metadata, sitemap, and robots. Falls back to `VERCEL_PROJECT_PRODUCTION_URL` on Vercel, then `http://localhost:3005`. |
+| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Yes, for the form | Web3Forms access key. Create one at [web3forms.com](https://web3forms.com) and restrict it to your deployed domain. |
 
-## Learn More
+Both variables are public and ship to the browser. Never put private secrets
+in a `NEXT_PUBLIC_*` variable.
 
-To learn more about Next.js, take a look at the following resources:
+## Editing content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Site content lives in plain JSON under `data/`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| File | Contents |
+| --- | --- |
+| `data/profile.json` | Name, role, location, description, about paragraphs |
+| `data/experience.json` | Current role and experience milestones |
+| `data/projects.json` | Project cards and case-study details |
+| `data/skills.json` | Tech stack and capability groups |
+| `data/contact.json` | Social links and resume |
+| `data/navigation.json` | Navigation items, marquee text, CTA |
 
-## Deploy on Vercel
+Types for these files are defined in `types/portfolio.ts`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server on port 3005 |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run the TypeScript compiler |
+
+## Project structure
+
+```
+app/
+  components/       Decorative and shared UI components
+  layouts/          Home page sections (hero, about, experience, work, skills, contact)
+  project/[slug]/   Case-study detail pages
+  globals.css       Design tokens and component styles
+data/               Editable site content
+lib/                Data access and site URL helpers
+public/assets/      Images, project covers, and resume
+types/              TypeScript interfaces for content
+```
+
+## Deploying
+
+1. Push the branch you want to deploy.
+2. Import the repository into Vercel (or deploy with `vercel`).
+3. Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in the
+   project's environment variables.
+4. Deploy, then verify the contact form from the production domain.
+
+Next.js is detected automatically, so no custom build command is required.

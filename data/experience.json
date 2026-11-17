@@ -13,7 +13,7 @@
       "description": "Focused on maintaining enterprise microfrontend applications, resolving production issues, and improving application performance and code quality.",
       "achievements": [
         "Developed and maintained 10+ React.js enterprise microfrontend modules for the Directorate General of Customs and Excise (Bea Cukai).",
-        "Investigated duplicate component mounting issues in the microfrontend architecture, including the BrowsePerusahaan module, and worked with route containers and component lifecycle management.",
+        "Investigated duplicate component mounting issues in the microfrontend architecture, including a company-search module, and worked with route containers and component lifecycle management.",
         "Integrated REST APIs into complex enterprise workflows, handling query parameters, response data mapping, and loading states using Redux Thunk.",
         "Reduced the initial JavaScript bundle size from approximately 9 MB to 7 MB (22.2%) through dependency analysis, duplicate dependency removal, and code splitting optimization.",
         "Investigated a critical Out-of-Memory (OOM) issue during large-scale Excel exports in collaboration with backend engineers, involving pagination, Promise.allSettled(), and request retry mechanisms.",
